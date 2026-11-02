@@ -23,11 +23,11 @@ This prototype is not a clinical decision tool, patient record, or dispatch serv
 
 ## Structure
 
-`src/pages/` defines the home, ambulance, nurse, and wireframe routes. `src/components/` contains reusable workflow UI; Astro configuration is in `config/`.
+`src/pages/` defines the home, ambulance, nurse, and wireframe routes. `src/components/` contains the triage workflow UI; Astro and styling configuration is at the root.
 
 ## References
 
-- [Astro configuration](config/astro.config.mjs)
+- [Astro configuration](astro.config.mjs)
 - [MIT license](LICENSE)
 
 ## Contributing
