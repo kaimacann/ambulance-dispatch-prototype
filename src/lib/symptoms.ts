@@ -2,7 +2,9 @@
  * src/lib/symptoms.ts
  */
 
-/** Symptom labels and score weights shared by GP intake and nurse triage. */
+/**
+ * Symptom labels and score weights shared by GP intake and nurse triage.
+ */
 export const SYMPTOMS = [
 	{ id: 'chest_pain', gpLabel: 'Chest Pain', nurseLabel: 'Chest pain', weight: 55 },
 	{ id: 'breathing', gpLabel: 'Difficulty Breathing', nurseLabel: 'Difficulty breathing', weight: 45 },

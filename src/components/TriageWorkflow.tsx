@@ -95,14 +95,16 @@ export default function TriageWorkflow({ mode }: { mode: 'nurse' | 'ambulance' }
 			}
 		};
 	}, [mode]);
-	/** Checks whether a patient matches the selected queue id.
+	/**
+	 * Checks whether a patient matches the selected queue id.
 	 * @param p - Patient record being rendered or searched.
 	 * @returns Whether this patient is the currently selected request.
 	 */
 	function isSelectedPatient(p: Patient): boolean {
 		return p.id === selectedId;
 	}
-	/** Renders one queue patient as an accessible selection toggle.
+	/**
+	 * Renders one queue patient as an accessible selection toggle.
 	 * @param p - Patient record to show in the dispatch queue.
 	 * @returns The patient toggle with severity and dispatch status.
 	 */
@@ -139,7 +141,8 @@ export default function TriageWorkflow({ mode }: { mode: 'nurse' | 'ambulance' }
 		{ label: 'Personal', value: [intake.firstName, intake.lastName, intake.gender, intake.age].filter(Boolean).length * 25 },
 		{ label: 'Medical', value: selectedSymptoms.length ? 100 : 0 },
 	];
-	/** Renders a progress label and filled percentage bar.
+	/**
+	 * Renders a progress label and filled percentage bar.
 	 * @param i - Progress item containing its label and completion percentage.
 	 * @returns The labeled visual progress bar.
 	 */
@@ -156,7 +159,8 @@ export default function TriageWorkflow({ mode }: { mode: 'nurse' | 'ambulance' }
 			</div>
 		);
 	}
-	/** Renders a compact card for one assessment progress item.
+	/**
+	 * Renders a compact card for one assessment progress item.
 	 * @param i - Progress item containing its label and completion percentage.
 	 * @returns The progress card shown in the assessment summary.
 	 */
@@ -168,7 +172,8 @@ export default function TriageWorkflow({ mode }: { mode: 'nurse' | 'ambulance' }
 			</Surface>
 		);
 	}
-	/** Updates one intake value using the current form state.
+	/**
+	 * Updates one intake value using the current form state.
 	 * @param e - Input or select event naming the field and its new value.
 	 */
 	function handleIntakeFieldChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>): void {
@@ -184,7 +189,8 @@ export default function TriageWorkflow({ mode }: { mode: 'nurse' | 'ambulance' }
 		{ key: 'location', label: 'Location', type: 'text' },
 		{ key: 'age', label: 'Age', type: 'number' },
 	] as const;
-	/** Renders the configured patient intake field.
+	/**
+	 * Renders the configured patient intake field.
 	 * @param f - Field definition providing its key, visible label, and input type.
 	 * @returns A label and input bound to that intake property.
 	 */
@@ -196,7 +202,8 @@ export default function TriageWorkflow({ mode }: { mode: 'nurse' | 'ambulance' }
 			</label>
 		);
 	}
-	/** Renders a catalog symptom using its nurse-facing label.
+	/**
+	 * Renders a catalog symptom using its nurse-facing label.
 	 * @param s - Symptom definition to render as an intake toggle.
 	 * @returns A toggle that reflects whether this symptom is selected.
 	 */

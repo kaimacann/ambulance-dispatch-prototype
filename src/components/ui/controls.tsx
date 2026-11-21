@@ -13,24 +13,42 @@ import React from 'react';
 CONFIG
 //////////////////////////////////////////////////*/
 
-/** Palette names supported by shared interface controls. */
+/**
+ * Palette names supported by shared interface controls.
+ */
 type UiColor = 'primary' | 'secondary' | 'gray' | 'destructive';
-/** Visual treatments available to shared interface controls. */
+/**
+ * Visual treatments available to shared interface controls.
+ */
 type UiType = 'default' | 'outline' | 'ghost' | 'tonal' | 'saturated' | 'underline';
-/** Preset control dimensions from extra small through extra large. */
+/**
+ * Preset control dimensions from extra small through extra large.
+ */
 export type UiSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-/** Variants available to action buttons. */
+/**
+ * Variants available to action buttons.
+ */
 export type ActionVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'saturated'>}`;
-/** Variants available to form and toggle controls. */
+/**
+ * Variants available to form and toggle controls.
+ */
 type ControlVariant = UiColor | `${UiColor}-${Extract<UiType, 'outline' | 'ghost' | 'tonal'>}`;
 // hygiene-ignore single-use -- Exported variant type is part of the shared controls API.
-/** Variants available to semantic surface containers. */
+/**
+ * Variants available to semantic surface containers.
+ */
 export type SurfaceVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'underline'>}`;
-/** Treatments usable by action buttons. */
+/**
+ * Treatments usable by action buttons.
+ */
 type ActionTreatment = Exclude<UiType, 'saturated'>;
-/** Treatments usable by form and toggle controls. */
+/**
+ * Treatments usable by form and toggle controls.
+ */
 type ControlTreatment = Extract<UiType, 'default' | 'outline' | 'ghost' | 'tonal'>;
-/** Treatments usable by surface containers. */
+/**
+ * Treatments usable by surface containers.
+ */
 type SurfaceTreatment = Exclude<UiType, 'underline'>;
 // hygiene-ignore single-use -- Initialize the action palette once, before button renders.
 const ACTION_VARIANTS = {
@@ -144,7 +162,9 @@ const SELECTED_TOGGLE: Record<UiColor, string> = {
 	destructive: 'border-rose-600 bg-rose-50 ring-1 ring-rose-600',
 };
 
-/** Renders a button using the shared triage control variants. */
+/**
+ * Renders a button using the shared triage control variants.
+ */
 export const Button = React.forwardRef(function (
 	attributes: React.ButtonHTMLAttributes<HTMLButtonElement> & {
 		variant?: ActionVariant;
@@ -167,7 +187,9 @@ export const Button = React.forwardRef(function (
 		/>
 	);
 });
-/** Renders a stateful button using the shared control variants. */
+/**
+ * Renders a stateful button using the shared control variants.
+ */
 export const ToggleButton = React.forwardRef(function (
 	attributes: React.ButtonHTMLAttributes<HTMLButtonElement> & {
 		variant?: ControlVariant;
@@ -196,7 +218,9 @@ export const ToggleButton = React.forwardRef(function (
 		/>
 	);
 });
-/** Renders a styled text input with shared palette and size variants. */
+/**
+ * Renders a styled text input with shared palette and size variants.
+ */
 export const Input = React.forwardRef(function (
 	attributes: Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> & {
 		variant?: ControlVariant;
@@ -207,7 +231,9 @@ export const Input = React.forwardRef(function (
 	const { className, variant = 'primary', size = 'md', ...attrs } = attributes;
 	return <input ref={ref} className={classes(FIELD_BASE, controlClass(variant), FIELD_SIZES[size], className)} {...attrs} />;
 });
-/** Renders a styled select with shared palette and size variants. */
+/**
+ * Renders a styled select with shared palette and size variants.
+ */
 export const Select = React.forwardRef(function (
 	attributes: Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size'> & {
 		variant?: ControlVariant;
@@ -218,7 +244,9 @@ export const Select = React.forwardRef(function (
 	const { className, variant = 'primary', size = 'md', ...attrs } = attributes;
 	return <select ref={ref} className={classes(FIELD_BASE, controlClass(variant), FIELD_SIZES[size], className)} {...attrs} />;
 });
-/** Renders a handover notes field with shared palette and size variants. */
+/**
+ * Renders a handover notes field with shared palette and size variants.
+ */
 export const Textarea = React.forwardRef(function (
 	attributes: React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
 		variant?: ControlVariant;

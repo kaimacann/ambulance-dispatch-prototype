@@ -1,5 +1,5 @@
 /**
- * astro.config.mjs
+ * config/astro.config.mjs
  */
 
 /*//////////////////////////////////////////////////

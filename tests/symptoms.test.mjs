@@ -12,7 +12,7 @@ import test from 'node:test';
 import { symptomScore } from '../src/lib/symptoms.ts';
 
 /*//////////////////////////////////////////////////
-HELPERS
+TESTS
 //////////////////////////////////////////////////*/
 
 // Confirms an empty assessment retains the baseline triage score.

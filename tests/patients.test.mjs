@@ -49,7 +49,8 @@ test('legacy patient queue cleanup removes persistent records', () => {
 	let removed;
 	assert.equal(
 		clearLegacyPatientQueue({
-			/** Records the storage key requested by legacy-queue cleanup.
+			/**
+			 * Records the storage key requested by legacy-queue cleanup.
 			 * @param key - Legacy queue key passed to the storage adapter.
 			 */
 			removeItem(key) {
@@ -61,7 +62,9 @@ test('legacy patient queue cleanup removes persistent records', () => {
 	assert.equal(removed, 'terra-patients');
 	assert.equal(
 		clearLegacyPatientQueue({
-			/** Simulates a storage adapter that rejects legacy-queue cleanup. */
+			/**
+			 * Simulates a storage adapter that rejects legacy-queue cleanup.
+			 */
 			removeItem() {
 				throw new Error('storage disabled');
 			},
@@ -83,13 +86,15 @@ test('patient transfers report whether persistence succeeded', () => {
 	assert.equal(
 		persistPatient(
 			{
-				/** Returns the queue serialized by the successful write stub.
+				/**
+				 * Returns the queue serialized by the successful write stub.
 				 * @returns Current serialized queue fixture.
 				 */
 				getItem() {
 					return saved;
 				},
-				/** Replaces the saved queue fixture with the value written by the helper.
+				/**
+				 * Replaces the saved queue fixture with the value written by the helper.
 				 * @param _key - Storage key accepted by the API and ignored by this fixture.
 				 * @param value - Serialized queue provided to the storage adapter.
 				 */
@@ -105,13 +110,16 @@ test('patient transfers report whether persistence succeeded', () => {
 	assert.equal(
 		persistPatient(
 			{
-				/** Returns malformed persisted data for the failure-path check.
+				/**
+				 * Returns malformed persisted data for the failure-path check.
 				 * @returns Invalid serialized queue text.
 				 */
 				getItem() {
 					return '{broken';
 				},
-				/** No write should occur after malformed data is rejected. */
+				/**
+				 * No write should occur after malformed data is rejected.
+				 */
 				setItem() {},
 			},
 			patient,
@@ -121,13 +129,16 @@ test('patient transfers report whether persistence succeeded', () => {
 	assert.equal(
 		persistPatient(
 			{
-				/** Reports an empty queue to exercise a rejected storage write.
+				/**
+				 * Reports an empty queue to exercise a rejected storage write.
 				 * @returns No saved queue.
 				 */
 				getItem() {
 					return null;
 				},
-				/** Simulates session storage rejecting the queue write. */
+				/**
+				 * Simulates session storage rejecting the queue write.
+				 */
 				setItem() {
 					throw new Error('storage disabled');
 				},
