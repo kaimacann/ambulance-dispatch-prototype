@@ -69,7 +69,10 @@
 		"required": {
 			"types": true,
 			"functions": true,
-			"exportedFunctions": true
+			"exportedFunctions": true,
+			"importSection": true,
+			"fileHeader": true,
+			"multilineTsdoc": true
 		}
 	},
 	"tools": {
@@ -78,12 +81,11 @@
 		"knip": "config/node_modules/.bin/knip",
 		"tsc": "tsc"
 	},
-	"root": ".",
 	"autofix": {
 		"document": false
 	},
 	"security": {
-		"runtimeRoots": [],
+		"runtimeRoots": ["scripts/quality-runner.mjs"],
 		"clientRoots": ["src/components"]
 	},
 	"languageProfiles": ["c", "java", "python"]
