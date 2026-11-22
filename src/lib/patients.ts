@@ -15,10 +15,12 @@ export type Patient = { id: string; firstName: string; lastName: string; details
 
 /**
  * Builds a queue record while retaining the details entered during assessment.
+ *
  * @param id Stable identity assigned to the assessment.
  * @param details Caller and patient values collected by the form.
  * @param score Calculated severity score for the selected symptoms.
  * @param timeSeconds Elapsed time recorded for the assessment.
+ *
  * @returns A pending queue record containing a copy of the submitted details.
  */
 export function createPatientRecord(id: string, details: PatientDetails, score: number, timeSeconds: number): Patient {
@@ -29,6 +31,7 @@ export function createPatientRecord(id: string, details: PatientDetails, score: 
  * Validates decoded storage data before treating it as a dispatch-queue record.
  *
  * @param v Candidate value produced by parsing the saved queue.
+ *
  * @returns Whether the identity, numeric fields, status, and optional intake details match a patient record.
  */
 function isPatientRecord(v: unknown): v is Patient {
@@ -59,6 +62,7 @@ function isPatientRecord(v: unknown): v is Patient {
  * Parses saved patient records without trusting browser storage's untyped contents.
  *
  * @param serialized JSON text read from storage, or `null` when no queue exists.
+ *
  * @returns The fixture queue for empty storage, validated records, or `null` for malformed data.
  */
 export function parsePatientQueue(serialized: string | null): Patient[] | null {
@@ -92,6 +96,7 @@ export function clearLegacyPatientQueue(storage: Pick<Storage, 'removeItem'> | (
  *
  * @param storage Browser storage adapter used by the assessment demo.
  * @param patient Valid assessment record to append to the dispatch queue.
+ *
  * @returns `true` only after the updated queue has been written successfully.
  */
 export function persistPatient(storage: Pick<Storage, 'getItem' | 'setItem'> | (() => Pick<Storage, 'getItem' | 'setItem'>), patient: Patient): boolean {
