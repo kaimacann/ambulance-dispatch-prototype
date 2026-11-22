@@ -50,8 +50,9 @@ test('legacy patient queue cleanup removes persistent records', () => {
 	assert.equal(
 		clearLegacyPatientQueue({
 			/**
-			 * Records the storage key requested by legacy-queue cleanup.
-			 * @param key - Legacy queue key passed to the storage adapter.
+ * Records the storage key requested by legacy-queue cleanup.
+ *
+ * @param key - Legacy queue key passed to the storage adapter.
 			 */
 			removeItem(key) {
 				removed = key;
@@ -87,16 +88,18 @@ test('patient transfers report whether persistence succeeded', () => {
 		persistPatient(
 			{
 				/**
-				 * Returns the queue serialized by the successful write stub.
-				 * @returns Current serialized queue fixture.
+ * Returns the queue serialized by the successful write stub.
+ *
+ * @returns Current serialized queue fixture.
 				 */
 				getItem() {
 					return saved;
 				},
 				/**
-				 * Replaces the saved queue fixture with the value written by the helper.
-				 * @param _key - Storage key accepted by the API and ignored by this fixture.
-				 * @param value - Serialized queue provided to the storage adapter.
+ * Replaces the saved queue fixture with the value written by the helper.
+ *
+ * @param _key - Storage key accepted by the API and ignored by this fixture.
+ * @param value - Serialized queue provided to the storage adapter.
 				 */
 				setItem(_key, value) {
 					saved = value;
@@ -111,8 +114,9 @@ test('patient transfers report whether persistence succeeded', () => {
 		persistPatient(
 			{
 				/**
-				 * Returns malformed persisted data for the failure-path check.
-				 * @returns Invalid serialized queue text.
+ * Returns malformed persisted data for the failure-path check.
+ *
+ * @returns Invalid serialized queue text.
 				 */
 				getItem() {
 					return '{broken';
@@ -130,8 +134,9 @@ test('patient transfers report whether persistence succeeded', () => {
 		persistPatient(
 			{
 				/**
-				 * Reports an empty queue to exercise a rejected storage write.
-				 * @returns No saved queue.
+ * Reports an empty queue to exercise a rejected storage write.
+ *
+ * @returns No saved queue.
 				 */
 				getItem() {
 					return null;
