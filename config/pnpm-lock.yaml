@@ -67,6 +67,9 @@ importers:
       '@terra-symposium/hygiene':
         specifier: ^2.5.5
         version: 2.5.5(eslint@10.11.0(jiti@2.7.0))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@terra-symposium/skills':
+        specifier: 0.1.2
+        version: 0.1.2
       '@types/react':
         specifier: ^19.2.18
         version: 19.3.0
@@ -1508,6 +1511,11 @@ packages:
     peerDependenciesMeta:
       eslint:
         optional: true
+
+  '@terra-symposium/skills@0.1.2':
+    resolution: {integrity: sha512-xw1HAEU61QWuHEdJOUggSMdYZ+l6uc2Y52/nob4APxKEEts3jxW2oX205WbSwIj5yvse3GYtWJ/5zL4KGwjESg==}
+    engines: {node: '>=24.12.0'}
+    hasBin: true
 
   '@tybys/wasm-util@0.10.4':
     resolution: {integrity: sha512-W3c4gRigFS0T/Ma4qIYF3GDAc5AQdHb1yL5znJT1Zv1YaD9Kitx656wBjvr19qbiosmZT8lWDM5BEMynUqX65A==}
@@ -4450,6 +4458,10 @@ snapshots:
     transitivePeerDependencies:
       - react
       - react-dom
+
+  '@terra-symposium/skills@0.1.2':
+    dependencies:
+      yaml: 2.9.1
 
   '@tybys/wasm-util@0.10.4':
     dependencies:

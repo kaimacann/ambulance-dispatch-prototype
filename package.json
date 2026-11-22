@@ -12,7 +12,9 @@
 		"test": "pnpm --dir config run test",
 		"quality": "node \"$(git rev-parse --show-toplevel)/scripts/quality-runner.mjs\" quality",
 		"quality:all": "node \"$(git rev-parse --show-toplevel)/scripts/quality-runner.mjs\" quality --all",
-		"verify": "pnpm run quality:all && pnpm run test && pnpm run build"
+		"verify": "pnpm run quality:all && pnpm run test && pnpm run build",
+		"skills:prepare": "terra-skills prepare",
+		"skills:check": "terra-skills check"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
@@ -23,7 +25,8 @@
 		"husky": "9.1.7",
 		"prettier": "^3.9.9",
 		"prettier-plugin-astro": "^1.1.2",
-		"typescript": "^5.9.3"
+		"typescript": "^5.9.3",
+		"@terra-symposium/skills": "0.1.2"
 	},
 	"dependencies": {
 		"@astrojs/react": "^6.0.4",
