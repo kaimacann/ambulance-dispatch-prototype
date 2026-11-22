@@ -72,8 +72,8 @@ if (!repoPackage) {
 }
 const cacheRoot = join(root, 'dist/cache/quality-runner');
 mkdirSync(cacheRoot, { recursive: true });
-const tempDir = mkdtempSync(join(cacheRoot, 'run-'));
-const configPath = join(tempDir, 'quality.json');
+const tmpDir = mkdtempSync(join(cacheRoot, 'run-'));
+const configPath = join(tmpDir, 'quality.json');
 writeFileSync(configPath, await format(JSON.stringify(raw), { parser: 'json' }));
 try {
 	if (args[0] === 'quality' && !args.includes('--warn') && !args.includes('--fix') && !args.includes('--safe-fix')) args.push('--fix');
@@ -81,5 +81,5 @@ try {
 	const runQualityFromCfg = process.env.STANDARDS_QUALITY_RUNNER ? (await import(pathToFileURL(process.env.STANDARDS_QUALITY_RUNNER).href)).runQualityFromCfg : installedRunQualityFromCfg;
 	await runQualityFromCfg(configPath, args);
 } finally {
-	rmSync(tempDir, { recursive: true, force: true });
+	rmSync(tmpDir, { recursive: true, force: true });
 }

@@ -51,9 +51,9 @@ export default function GpDemo(): React.JSX.Element | null {
 		};
 	}, []);
 	/**
- * Applies the changed value from an intake input or select.
- *
- * @param e - Form control event whose name and value identify the field update.
+	 * Applies the changed value from an intake input or select.
+	 *
+	 * @param e - Form control event whose name and value identify the field update.
 	 */
 	function handleFormFieldChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>): void {
 		// hygiene-ignore single-use -- Capture the event field before React runs the state updater.
@@ -62,11 +62,11 @@ export default function GpDemo(): React.JSX.Element | null {
 		setFormData(prev => ({ ...prev, [key]: value }));
 	}
 	/**
- * Renders one catalog symptom as a pressed-state toggle.
- *
- * @param s - Symptom definition providing the GP label and stable id.
- *
- * @returns The accessible toggle button for this symptom.
+	 * Renders one catalog symptom as a pressed-state toggle.
+	 *
+	 * @param s - Symptom definition providing the GP label and stable id.
+	 *
+	 * @returns The accessible toggle button for this symptom.
 	 */
 	function renderSymptomButton(s: (typeof SYMPTOMS)[number]): React.JSX.Element {
 		return (
@@ -98,14 +98,14 @@ export default function GpDemo(): React.JSX.Element | null {
 	] as const;
 
 	/**
- * Renders a labeled input from one configured patient field.
- *
- * @param d - Visible label for the intake property.
- * @param f - Property key whose patient value the input edits.
- * @param v - HTML input type for the property.
- * @param r - Example placeholder shown when the value is empty.
- *
- * @returns The labeled input bound to the matching form value.
+	 * Renders a labeled input from one configured patient field.
+	 *
+	 * @param d - Visible label for the intake property.
+	 * @param f - Property key whose patient value the input edits.
+	 * @param v - HTML input type for the property.
+	 * @param r - Example placeholder shown when the value is empty.
+	 *
+	 * @returns The labeled input bound to the matching form value.
 	 */
 	function renderPatientField([d, f, v, r]: (typeof patientFields)[number]): React.JSX.Element {
 		return (
