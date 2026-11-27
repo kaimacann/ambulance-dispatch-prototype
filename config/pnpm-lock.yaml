@@ -65,11 +65,11 @@ importers:
         specifier: 3.0.3
         version: 3.0.3
       '@terra-symposium/hygiene':
-        specifier: ^2.5.8
-        version: 2.5.8(eslint@10.11.0(jiti@2.7.0))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: ^2.5.9
+        version: 2.5.9(eslint@10.11.0(jiti@2.7.0))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@terra-symposium/skills':
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 0.1.3
+        version: 0.1.3
       '@types/react':
         specifier: ^19.2.18
         version: 19.3.0
@@ -1502,8 +1502,8 @@ packages:
       react: '>=18'
       react-dom: '>=18'
 
-  '@terra-symposium/hygiene@2.5.8':
-    resolution: {integrity: sha512-fBt0hAqvh3nyWSuB6QSI43mQ1Ak5gVKu0vKOmWRxVJ3tXm+N8I7Gls0IwTrWmngUKXZy4kB24zosa1jHWoEyTA==}
+  '@terra-symposium/hygiene@2.5.9':
+    resolution: {integrity: sha512-lTXyKKKIvkKJj2cCcD8DcUElwoYCxIofpn5QsiFnPrgteDSgUeOxGkF84xcTq2r3rjTzXqbiCZZNY9pd9TEibA==}
     engines: {node: '>=18.18'}
     hasBin: true
     peerDependencies:
@@ -1512,8 +1512,8 @@ packages:
       eslint:
         optional: true
 
-  '@terra-symposium/skills@0.1.2':
-    resolution: {integrity: sha512-xw1HAEU61QWuHEdJOUggSMdYZ+l6uc2Y52/nob4APxKEEts3jxW2oX205WbSwIj5yvse3GYtWJ/5zL4KGwjESg==}
+  '@terra-symposium/skills@0.1.3':
+    resolution: {integrity: sha512-qhvtFS8/lF4W9hToh8ClOIb2unIsyG5PkXLsGBxVSyDTex3Sd3o8hpHML1HytnZYA9Tbljk6/IY0Sx+R7lBFyw==}
     engines: {node: '>=24.12.0'}
     hasBin: true
 
@@ -4449,7 +4449,7 @@ snapshots:
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
 
-  '@terra-symposium/hygiene@2.5.8(eslint@10.11.0(jiti@2.7.0))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@terra-symposium/hygiene@2.5.9(eslint@10.11.0(jiti@2.7.0))(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
       '@terra-symposium/boundaries': 0.2.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       typescript: 5.9.3
@@ -4459,7 +4459,7 @@ snapshots:
       - react
       - react-dom
 
-  '@terra-symposium/skills@0.1.2':
+  '@terra-symposium/skills@0.1.3':
     dependencies:
       yaml: 2.9.1
 
