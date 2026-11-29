@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { EMPTY_PATIENT_DETAILS, INITIAL_PATIENTS, PATIENTS_STORAGE_KEY, type Patient, type PatientDetails } from '../lib/patients';
+import { clearLegacyPatientQueue, createPatientRecord, EMPTY_PATIENT_DETAILS, persistPatient, type PatientDetails } from '../lib/patients';
 import { SYMPTOMS, symptomScore } from '../lib/symptoms';
 import { Button, Input, Select, Surface, ToggleButton } from './ui/controls';
 
@@ -13,6 +13,7 @@ export default function GpDemo(): React.JSX.Element | null {
 	const [formData, setFormData] = useState<PatientDetails>(EMPTY_PATIENT_DETAILS);
 
 	useEffect(() => {
+		clearLegacyPatientQueue(() => window.localStorage);
 		setIsMounted(true);
 	}, []);
 
@@ -34,22 +35,7 @@ export default function GpDemo(): React.JSX.Element | null {
 	const calcdScore = symptomScore(selSymptoms);
 
 	const savePatient = () => {
-		const patient: Patient = {
-			id: crypto.randomUUID(),
-			firstName: formData.firstName || 'Unknown',
-			lastName: formData.lastName || 'Patient',
-			score: calcdScore,
-			eta: '6-8',
-			status: 'pending',
-			timeSeconds: seconds,
-		};
-		try {
-			const existing = window.localStorage.getItem(PATIENTS_STORAGE_KEY);
-			const patients = existing ? (JSON.parse(existing) as Patient[]) : INITIAL_PATIENTS;
-			window.localStorage.setItem(PATIENTS_STORAGE_KEY, JSON.stringify([...patients, patient]));
-		} catch {
-			// Keep the visible demo confirmation available if browser storage is disabled.
-		}
+		persistPatient(() => window.sessionStorage, createPatientRecord(crypto.randomUUID(), formData, calcdScore, seconds));
 	};
 
 	if (!isMounted) return null;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { EMPTY_PATIENT_DETAILS, INITIAL_PATIENTS, PATIENTS_STORAGE_KEY, type Patient, type PatientDetails } from '../lib/patients';
+import { clearLegacyPatientQueue, createPatientRecord, EMPTY_PATIENT_DETAILS, INITIAL_PATIENTS, parsePatientQueue, PATIENTS_STORAGE_KEY, type Patient, type PatientDetails } from '../lib/patients';
 import { SYMPTOMS, symptomScore } from '../lib/symptoms';
 import { Button, Input, Select, Surface, Textarea, ToggleButton } from './ui/controls';
 
@@ -12,8 +12,8 @@ const panelClass = 'rounded-xl p-5 shadow-sm';
  */
 function readPatients(): Patient[] {
 	try {
-		const stored = window.localStorage.getItem(PATIENTS_STORAGE_KEY);
-		return stored ? (JSON.parse(stored) as Patient[]) : INITIAL_PATIENTS;
+		clearLegacyPatientQueue(() => window.localStorage);
+		return parsePatientQueue(window.sessionStorage.getItem(PATIENTS_STORAGE_KEY)) ?? INITIAL_PATIENTS;
 	} catch {
 		return INITIAL_PATIENTS;
 	}
@@ -24,7 +24,7 @@ function readPatients(): Patient[] {
  */
 function writePatients(patients: Patient[]): void {
 	try {
-		window.localStorage.setItem(PATIENTS_STORAGE_KEY, JSON.stringify(patients));
+		window.sessionStorage.setItem(PATIENTS_STORAGE_KEY, JSON.stringify(patients));
 	} catch {
 		// Keep the demo usable when browser storage is unavailable.
 	}
@@ -135,7 +135,7 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 	];
 	const action = score >= 75 ? 'Dispatch Ambulance' : score >= 40 ? 'See GP' : 'All Fine';
 	const finish = () => {
-		const patient: Patient = { id: crypto.randomUUID(), firstName: intake.firstName || 'Unknown', lastName: intake.lastName || 'Patient', score, eta: '6-8', status: 'pending', timeSeconds: seconds };
+		const patient = createPatientRecord(crypto.randomUUID(), intake, score, seconds);
 		const updated = [...patients, patient];
 		setPatients(updated);
 		writePatients(updated);
@@ -365,6 +365,34 @@ function DispatchDetails({ patient, onDispatch }: { patient: Patient; onDispatch
 			<h2 className='mb-6 mt-0 text-2xl font-semibold'>
 				{patient.firstName} {patient.lastName}
 			</h2>
+			{patient.details && (
+				<dl className='mb-6 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2'>
+					{patient.details.phone && (
+						<div>
+							<dt className='text-primary-9'>Phone</dt>
+							<dd className='m-0 font-medium'>{patient.details.phone}</dd>
+						</div>
+					)}
+					{patient.details.location && (
+						<div>
+							<dt className='text-primary-9'>Location</dt>
+							<dd className='m-0 font-medium'>{patient.details.location}</dd>
+						</div>
+					)}
+					{patient.details.age && (
+						<div>
+							<dt className='text-primary-9'>Age</dt>
+							<dd className='m-0 font-medium'>{patient.details.age}</dd>
+						</div>
+					)}
+					{patient.details.gender && (
+						<div>
+							<dt className='text-primary-9'>Gender</dt>
+							<dd className='m-0 font-medium'>{patient.details.gender}</dd>
+						</div>
+					)}
+				</dl>
+			)}
 			<div className='grid gap-4 sm:grid-cols-[0.7fr_1.3fr]'>
 				<div>
 					<p className='mb-1 text-sm text-primary-9'>Priority level</p>

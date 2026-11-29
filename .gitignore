@@ -1,7 +1,24 @@
+# Dependencies
 node_modules/
+
+# Build and generated output
 .astro/
 .netlify/
 dist/
+
+# Local environment
 .env
 .env.*
 !.env.example
+
+# Error logs
+error.log
+
+# Generated test output
+**/tests/results/
+
+# Local generated caches and dependency links
+.astro
+
+# Generated agent skills
+/.agents/skills/

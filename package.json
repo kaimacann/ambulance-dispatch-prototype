@@ -1,41 +1,39 @@
 {
-	"name": "gp-triage-demo",
-	"version": "1.0.0",
-	"private": false,
-	"type": "module",
+	"name": "ambulance-dispatch-prototype-config-adapter",
+	"private": true,
 	"packageManager": "pnpm@10.30.3",
-	"engines": {
-		"node": ">=22.19.0"
-	},
 	"scripts": {
-		"dev": "astro dev",
-		"build": "astro build",
-		"preview": "astro preview",
-		"check": "astro check",
-		"quality:all": "terra-quality quality --all --warn"
+		"prepare": "husky config/husky",
+		"changeset": "pnpm exec changeset",
+		"changeset:status": "pnpm exec changeset status",
+		"version-packages": "pnpm exec changeset version",
+		"dev": "pnpm --dir config run dev",
+		"build": "pnpm --dir config run build",
+		"test": "pnpm --dir config run test",
+		"quality": "node \"$(git rev-parse --show-toplevel)/scripts/quality-runner.mjs\" quality",
+		"quality:all": "node \"$(git rev-parse --show-toplevel)/scripts/quality-runner.mjs\" quality --all",
+		"verify": "pnpm run quality:all && pnpm run test && pnpm run build",
+		"skills:prepare": "terra-skills prepare",
+		"skills:check": "terra-skills check"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"@changesets/cli": "3.0.3",
+		"@terra-symposium/hygiene": "latest",
+		"@types/react": "^19.2.18",
+		"astro": "^7.4.7",
+		"husky": "9.1.7",
+		"prettier": "^3.9.9",
+		"prettier-plugin-astro": "^1.1.2",
+		"typescript": "^5.9.3",
+		"@terra-symposium/skills": "latest"
 	},
 	"dependencies": {
 		"@astrojs/react": "^6.0.4",
-		"astro": "^7.2.8",
-		"react": "19.2.7",
-		"react-dom": "19.2.7"
+		"react": "19.2.7"
 	},
-	"devDependencies": {
-		"@astrojs/check": "^0.9.4",
-		"@eslint/js": "^10.0.1",
-		"@terra-symposium/quality": "0.4.41",
-		"@types/react": "^19.2.18",
-		"@types/react-dom": "^19.2.18",
-		"@typescript-eslint/eslint-plugin": "^8.71.0",
-		"@typescript-eslint/parser": "^8.71.0",
-		"autoprefixer": "^10.5.4",
-		"eslint": "^10.11.0",
-		"eslint-plugin-astro": "^3.2.1",
-		"globals": "^17.13.0",
-		"knip": "^6.39.0",
-		"postcss": "^8.5.26",
-		"prettier": "^3.9.9",
-		"tailwindcss": "^3.4.19",
-		"typescript": "^5.9.3"
+	"peerDependencies": {
+		"@types/react-dom": "^19.3.0",
+		"react-dom": "19.2.7"
 	}
 }

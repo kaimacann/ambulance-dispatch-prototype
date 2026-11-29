@@ -1,30 +1,52 @@
 # GP Triage Demo
 
-A standalone static triage demo, moved out of Terra Symposium Docs. It includes the GP assessment, nurse intake, and ambulance dispatch workflows and can be run locally or hosted independently on Netlify.
+A standalone static triage demo, moved out of Terra Symposium Docs. It lets reviewers walk through the GP assessment, nurse intake, and ambulance dispatch workflows before they are built.
 
 Live demo: <https://gp-triage-demo.netlify.app>
 
-## Run locally
+## Get started
+
+Requires Node.js 22.19+ and pnpm 10.30.3. From this repository root:
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-Open the local URL printed by Astro. Run `pnpm check` for type and Astro diagnostics, and `pnpm build` to create the static site in `dist/`.
+Open the local URL printed by Astro. The home page links to the workflow views.
 
-## Netlify
-
-The site is configured for Netlify in `netlify.toml`. Connect this repository to Netlify and use the included build command (`pnpm build`) and publish directory (`dist`). No runtime secrets or server functions are required.
+From the repository root, run `pnpm quality:all` and `pnpm build`.
 
 ## Demo behavior
 
-This is a simulation, not a clinical service. The forms do not send information to a server or dispatch service. Nurse intake adds a limited mock patient record to the browser's `terra-patients` local storage key, which is also read by the ambulance dispatch queue. Other entered fields remain in page memory.
+This is a simulation, not a clinical service, patient record, or dispatch tool. The forms do not send information to a server or dispatch service. Nurse and GP assessments add mock patient records to the browser's `terra-patients` session storage key, which is also read by the ambulance dispatch queue. Older records in local storage are removed when an assessment view loads. Use synthetic data only; do not enter real patient information or rely on it for care.
 
 The original general triage workflow is available at `/wireframes`, with a dedicated nurse intake at `/nurse` and the shared queue at `/ambulance`.
 
-Do not enter real patient information.
+## Validation
+
+| Command                | Checks                        |
+| ---------------------- | ----------------------------- |
+| `pnpm run quality`     | Changed and untracked files   |
+| `pnpm run quality:all` | Full configured Quality scope |
+| `pnpm run test`        | Project test suite            |
+| `pnpm run build`       | Build output                  |
+
+Quality can apply safe fixes; review the diff before committing. No separate browser or Playwright test command is defined here.
+
+## Contributing
+
+`src/pages/` defines the home, ambulance, nurse, and wireframe routes. `src/components/` contains reusable workflow UI; Astro configuration is in `config/`.
+
+Keep changes within the prototype scope.
+
+Open a pull request against `development` and review the results of [`repository-check.yml`](.github/workflows/repository-check.yml) before merging. Keep unrelated changes out of the pull request.
+
+## Documentation
+
+- [Astro configuration](config/astro.config.mjs)
+- [MIT license](LICENSE)
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+The repository declares the [MIT license](LICENSE).
