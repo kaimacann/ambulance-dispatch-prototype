@@ -1,6 +1,8 @@
 # GP Triage Demo
 
-GP Triage Demo lets reviewers walk through a proposed patient handover journey before it is built.
+A standalone static triage demo, moved out of Terra Symposium Docs. It lets reviewers walk through the GP assessment, nurse intake, and ambulance dispatch workflows before they are built.
+
+Live demo: <https://gp-triage-demo.netlify.app>
 
 ## Get started
 
@@ -15,9 +17,11 @@ Open the local URL printed by Astro. The home page links to the workflow views.
 
 From the repository root, run `pnpm quality:all` and `pnpm build`.
 
-## Configuration
+## Demo behavior
 
-This prototype is not a clinical decision tool, patient record, or dispatch service. Use synthetic data only; do not enter real patient information or rely on it for care.
+This is a simulation, not a clinical service, patient record, or dispatch tool. The forms do not send information to a server or dispatch service. Nurse and GP assessments add mock patient records to the browser's `terra-patients` session storage key, which is also read by the ambulance dispatch queue. Older records in local storage are removed when an assessment view loads. Use synthetic data only; do not enter real patient information or rely on it for care.
+
+The original general triage workflow is available at `/wireframes`, with a dedicated nurse intake at `/nurse` and the shared queue at `/ambulance`.
 
 ## Validation
 
