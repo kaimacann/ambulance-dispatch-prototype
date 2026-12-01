@@ -1,9 +1,9 @@
 import React from 'react';
 
 /** Palette names supported by shared interface controls. */
-export type UiColor = 'primary' | 'secondary' | 'gray' | 'destructive';
+type UiColor = 'primary' | 'secondary' | 'gray' | 'destructive';
 /** Visual treatments available to shared interface controls. */
-export type UiType = 'default' | 'outline' | 'ghost' | 'tonal' | 'saturated' | 'link' | 'underline';
+type UiType = 'default' | 'outline' | 'ghost' | 'tonal' | 'saturated' | 'link' | 'underline';
 /** Preset control dimensions from extra small through extra large. */
 export type UiSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
@@ -12,7 +12,7 @@ export type ActionVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 
 /** Variants available to form and toggle controls. */
 export type ControlVariant = UiColor | `${UiColor}-${Extract<UiType, 'outline' | 'ghost' | 'tonal'>}`;
 /** Variants available to semantic surface containers. */
-export type SurfaceVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'link' | 'underline'>}`;
+type SurfaceVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'link' | 'underline'>}`;
 
 /** Treatments usable by action buttons. */
 type ActionTreatment = Exclude<UiType, 'saturated'>;
@@ -21,7 +21,7 @@ type ControlTreatment = Extract<UiType, 'default' | 'outline' | 'ghost' | 'tonal
 /** Treatments usable by surface containers. */
 type SurfaceTreatment = Exclude<UiType, 'link' | 'underline'>;
 
-export const ACTION_VARIANTS = {
+const ACTION_VARIANTS = {
 	primary: {
 		default: 'bg-primary-9 text-white hover:bg-primary-10 focus-visible:ring-primary-9',
 		outline: 'border border-primary-6 bg-transparent text-primary-10 hover:bg-primary-2 focus-visible:ring-primary-9',
@@ -56,7 +56,7 @@ export const ACTION_VARIANTS = {
 	},
 } satisfies Record<UiColor, Record<ActionTreatment, string>>;
 
-export const CONTROL_VARIANTS = {
+const CONTROL_VARIANTS = {
 	primary: {
 		default: 'border-primary-6 bg-white text-primary-12 placeholder:text-primary-11/50 focus-visible:ring-primary-11',
 		outline: 'border-primary-5 bg-transparent text-primary-10 placeholder:text-primary-8 focus-visible:ring-primary-9',
@@ -83,7 +83,7 @@ export const CONTROL_VARIANTS = {
 	},
 } satisfies Record<UiColor, Record<ControlTreatment, string>>;
 
-export const SURFACE_VARIANTS = {
+const SURFACE_VARIANTS = {
 	primary: {
 		default: 'border-primary-5 bg-white text-primary-12',
 		outline: 'border-primary-5 bg-transparent text-primary-12',

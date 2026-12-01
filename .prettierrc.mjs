@@ -1,9 +1,2 @@
 /** @type {import('prettier').Config} */
-export default {
-	arrowParens: 'avoid',
-	jsxSingleQuote: true,
-	printWidth: 200,
-	proseWrap: 'never',
-	singleQuote: true,
-	useTabs: true,
-};
+export default { arrowParens: 'avoid', jsxSingleQuote: true, printWidth: 200, proseWrap: 'never', singleQuote: true, useTabs: true };
