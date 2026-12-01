@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { clearLegacyPatientQueue, createPatientRecord, EMPTY_PATIENT_DETAILS, persistPatient, type PatientDetails } from '../lib/patients';
 import { SYMPTOMS, symptomScore } from '../lib/symptoms';
 import { Button, Input, Select, Surface, ToggleButton } from './ui/controls';
+const GRID_GAP_1_CLASS = 'grid gap-1';
+const TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS = 'text-sm font-medium leading-none text-primary-11';
 
 /** Renders the interactive GP triage form and its local referral timer demo.
  * @returns The triage interface after client hydration, or `null` during server rendering.
@@ -25,11 +27,11 @@ export default function GpDemo(): React.JSX.Element | null {
 	}, []);
 
 	const handleFormChange = (key: keyof PatientDetails, value: string) => {
-		setFormData(previous => ({ ...previous, [key]: value }));
+		setFormData(prev => ({ ...prev, [key]: value }));
 	};
 
 	const toggleSymptom = (id: string) => {
-		setSelSymptoms(previous => (previous.includes(id) ? previous.filter(symptom => symptom !== id) : [...previous, id]));
+		setSelSymptoms(prev => (prev.includes(id) ? prev.filter(symptom => symptom !== id) : [...prev, id]));
 	};
 
 	const calcdScore = symptomScore(selSymptoms);
@@ -67,16 +69,16 @@ export default function GpDemo(): React.JSX.Element | null {
 								['Phone Number', 'phone', 'tel', '(555) 123-4567'],
 								['Location', 'location', 'text', '123 Main St'],
 							] as const
-						).map(([description, fieldKey, fieldType, fieldPlaceholder]) => (
-							<div key={fieldKey} className='grid gap-1'>
-								<label className='text-sm font-medium leading-none text-primary-11' htmlFor={`field-${fieldKey}`}>
-									{description}
+						).map(([desc, fieldKey, fieldType, fieldPlaceholder]) => (
+							<div key={fieldKey} className={GRID_GAP_1_CLASS}>
+								<label className={TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS} htmlFor={`field-${fieldKey}`}>
+									{desc}
 								</label>
 								<Input id={`field-${fieldKey}`} type={fieldType} placeholder={fieldPlaceholder} value={formData[fieldKey]} onChange={event => handleFormChange(fieldKey, event.currentTarget.value)} />
 							</div>
 						))}
-						<div className='grid gap-1'>
-							<label className='text-sm font-medium leading-none text-primary-11' htmlFor='field-gender'>
+						<div className={GRID_GAP_1_CLASS}>
+							<label className={TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS} htmlFor='field-gender'>
 								Gender
 							</label>
 							<Select id='field-gender' value={formData.gender} onChange={event => handleFormChange('gender', event.currentTarget.value)}>
@@ -87,8 +89,8 @@ export default function GpDemo(): React.JSX.Element | null {
 								<option value='Prefer not to specify'>Prefer not to specify</option>
 							</Select>
 						</div>
-						<div className='grid gap-1'>
-							<label className='text-sm font-medium leading-none text-primary-11' htmlFor='field-age'>
+						<div className={GRID_GAP_1_CLASS}>
+							<label className={TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS} htmlFor='field-age'>
 								Age
 							</label>
 							<Input id='field-age' type='number' placeholder='52' value={formData.age} onChange={event => handleFormChange('age', event.currentTarget.value)} />
