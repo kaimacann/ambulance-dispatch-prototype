@@ -15,7 +15,7 @@ pnpm dev
 
 Open the local URL printed by Astro. The home page links to the workflow views.
 
-From the repository root, run `pnpm quality:all` and `pnpm build`.
+From the repository root, run `pnpm hygiene:all` and `pnpm build`.
 
 ## Demo behavior
 
@@ -27,8 +27,8 @@ The original general triage workflow is available at `/wireframes`, with a dedic
 
 | Command                | Checks                        |
 | ---------------------- | ----------------------------- |
-| `pnpm run quality`     | Changed and untracked files   |
-| `pnpm run quality:all` | Full configured Quality scope |
+| `pnpm run hygiene`     | Changed and untracked files   |
+| `pnpm run hygiene:all` | Full configured Hygiene scope |
 | `pnpm run test`        | Project test suite            |
 | `pnpm run build`       | Build output                  |
 

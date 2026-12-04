@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * config/scripts/quality.mjs
+ * config/scripts/hygiene.mjs
  */
 
 /*//////////////////////////////////////////////////
 IMPORTS
 //////////////////////////////////////////////////*/
 
-import '../../scripts/quality-runner.mjs';
+import '../../scripts/hygiene-runner.mjs';

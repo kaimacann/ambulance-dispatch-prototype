@@ -8,12 +8,12 @@
 		"node": ">=22.19.0"
 	},
 	"scripts": {
-		"quality:fix-boundaries": "node scripts/quality.mjs error-boundaries --all",
+		"hygiene:fix-boundaries": "node scripts/hygiene.mjs error-boundaries --all",
 		"dev": "cd .. && mkdir -p dist/cache/astro-types && pnpm exec astro dev --config config/astro.config.mjs",
 		"build": "cd .. && mkdir -p dist/cache/astro-types && pnpm exec astro build --config config/astro.config.mjs",
 		"check": "cd .. && pnpm run check",
-		"quality": "node \"$(git rev-parse --show-toplevel)/scripts/quality-runner.mjs\" quality",
-		"quality:all": "node \"$(git rev-parse --show-toplevel)/scripts/quality-runner.mjs\" quality --all",
+		"hygiene": "node \"$(git rev-parse --show-toplevel)/scripts/hygiene-runner.mjs\" quality",
+		"hygiene:all": "node \"$(git rev-parse --show-toplevel)/scripts/hygiene-runner.mjs\" quality --all",
 		"test": "cd .. && node --test tests/*.test.mjs"
 	},
 	"devDependencies": {
