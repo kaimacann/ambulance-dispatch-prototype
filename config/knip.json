@@ -5,7 +5,7 @@
 				"config": "config/astro.config.mjs",
 				"entry": "src/pages/**/*.astro"
 			},
-			"entry": ["src/pages/**/*.astro", "scripts/quality-runner.mjs", "scripts/astro-check.mjs"],
+			"entry": ["src/pages/**/*.astro", "scripts/hygiene-runner.mjs", "scripts/astro-check.mjs"],
 			"project": ["src/**/*.{astro,js,jsx,ts,tsx}", "scripts/*.mjs"]
 		},
 		"config": {

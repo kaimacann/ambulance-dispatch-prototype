@@ -85,7 +85,7 @@
 		"document": false
 	},
 	"security": {
-		"runtimeRoots": ["scripts/quality-runner.mjs"],
+		"runtimeRoots": ["scripts/hygiene-runner.mjs"],
 		"clientRoots": ["src/components"]
 	},
 	"languageProfiles": ["c", "java", "python"]
