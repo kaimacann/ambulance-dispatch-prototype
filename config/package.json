@@ -9,7 +9,7 @@
 	},
 	"scripts": {
 		"hygiene:fix-boundaries": "node scripts/hygiene.mjs error-boundaries --all",
-		"dev": "cd .. && mkdir -p dist/cache/astro-types && pnpm exec astro dev --config config/astro.config.mjs",
+		"dev": "cd .. && mkdir -p dist/cache/astro-types && pnpm exec astro dev --config config/astro.config.mjs --open",
 		"build": "cd .. && mkdir -p dist/cache/astro-types && pnpm exec astro build --config config/astro.config.mjs",
 		"check": "cd .. && pnpm run check",
 		"hygiene": "node \"$(git rev-parse --show-toplevel)/scripts/hygiene-runner.mjs\" quality",
