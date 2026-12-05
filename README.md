@@ -21,14 +21,21 @@ Requires Node.js 22.19+ and pnpm 10.30.3. From this repository root:
 
 ```sh
 pnpm install
-pnpm dev
 ```
 
-Open the local URL printed by Astro. The home page links to the workflow views.
+## Development
+
+### Local servers
+
+Start the prototype and open its home page in your browser:
+
+```sh
+pnpm run dev
+```
+
+The home page links to the workflow views.
 
 From the repository root, run `pnpm run hygiene:all` and `pnpm run build`.
-
-## Development
 
 ### Checks
 
