@@ -1,11 +1,14 @@
-# GP Triage Demo
+# Ambulance Dispatch Prototype
 
 ## Overview
 
 This static triage simulation lets reviewers walk through the GP assessment, nurse intake, and ambulance dispatch workflows before they are built.
 
-- **Features:** GP, nurse, and dispatch simulation workflows.
-- **Limitations:** Simulation only; use synthetic data, not for care.
+- **Features:**
+  - GP assessment and nurse intake workflows.
+  - A shared ambulance dispatch queue.
+  - Wireframes for the original triage flow.
+- **Limitations:** Not for clinical decisions; use synthetic demo data only.
 
 Play the [GP Triage demo on Kai's Portfolio](https://kaimacann.netlify.app/gp/).
 
@@ -50,16 +53,17 @@ Quality can apply safe fixes; review the diff before committing. No separate bro
 
 ### Contributing
 
-`src/pages/` defines the home, ambulance, nurse, and wireframe routes. `src/components/` contains reusable workflow UI; Astro configuration is in `config/`.
-
 Keep changes within the prototype scope.
 
 Open a pull request against `development` and review the results of [`repository-check.yml`](.github/workflows/repository-check.yml) before merging. Keep unrelated changes out of the pull request.
 
-### Documentation
+## Repo
 
-- [Astro configuration](config/astro.config.mjs)
-- [MIT license](LICENSE)
+### Structure
+
+- `src/pages/`: home, ambulance, nurse, and wireframe routes.
+- `src/components/`: reusable workflow UI.
+- `config/`: Astro configuration.
 
 ## License
 
