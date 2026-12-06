@@ -1,3 +1,13 @@
+/**
+ * eslint.config.mjs
+ *
+ * Configures linting for JavaScript, TypeScript, and Astro source files.
+ */
+
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import js from '@eslint/js';
 import tsParser from '@typescript-eslint/parser';
 import tsPlugin from '@typescript-eslint/eslint-plugin';
@@ -10,11 +20,7 @@ export default [
 	...astro.configs['flat/recommended'],
 	{
 		files: ['**/*.{ts,tsx,js,jsx,mjs,cjs}'],
-		languageOptions: {
-			parser: tsParser,
-			parserOptions: { ecmaVersion: 'latest', sourceType: 'module', ecmaFeatures: { jsx: true } },
-			globals: { ...globals.browser, ...globals.node },
-		},
+		languageOptions: { parser: tsParser, parserOptions: { ecmaVersion: 'latest', sourceType: 'module', ecmaFeatures: { jsx: true } }, globals: { ...globals.browser, ...globals.node } },
 		plugins: { '@typescript-eslint': tsPlugin },
 		rules: { ...tsPlugin.configs.recommended.rules, 'no-undef': 'off' },
 	},

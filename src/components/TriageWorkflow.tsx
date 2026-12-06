@@ -1,13 +1,32 @@
+/**
+ * src/components/TriageWorkflow.tsx
+ *
+ * Provides the nurse intake and ambulance dispatch workflows.
+ */
+
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import { useEffect, useState } from 'react';
 import { clearLegacyPatientQueue, createPatientRecord, EMPTY_PATIENT_DETAILS, INITIAL_PATIENTS, parsePatientQueue, PATIENTS_STORAGE_KEY, type Patient, type PatientDetails } from '../lib/patients';
 import { SYMPTOMS, symptomScore } from '../lib/symptoms';
 import { Button, Input, Select, Surface, Textarea, ToggleButton } from './ui/controls';
+const MB_1_TEXT_XS_FONT_SEMIBOLD_UPPERCASE_TRACKING_0_16EM_TEXT_PRIMARY_9_CLASS = 'mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary-9';
+const TEXT_SM_TEXT_PRIMARY_9_CLASS = 'text-sm text-primary-9';
+const M_0_TEXT_2XL_FONT_SEMIBOLD_CLASS = 'm-0 text-2xl font-semibold';
+const MB_1_TEXT_SM_TEXT_PRIMARY_9_CLASS = 'mb-1 text-sm text-primary-9';
+const M_0_FONT_MEDIUM_CLASS = 'm-0 font-medium';
 
-/** Selects the nurse intake view or ambulance dispatch queue. */
+/**
+ * Selects the nurse intake view or ambulance dispatch queue.
+ */
 type Props = { mode: 'nurse' | 'ambulance' };
 const panelClass = 'rounded-xl p-5 shadow-sm';
 
-/** Loads saved assessments, falling back to the fixture queue when storage is unavailable or empty.
+/**
+ * Loads saved assessments, falling back to the fixture queue when storage is unavailable or empty.
+ *
  * @returns Stored patients, or the initial fixture patients when none are saved.
  */
 function readPatients(): Patient[] {
@@ -19,7 +38,9 @@ function readPatients(): Patient[] {
 	}
 }
 
-/** Saves the simulated dispatch queue when browser storage is available.
+/**
+ * Saves the simulated dispatch queue when browser storage is available.
+ *
  * @param patients - Current patient queue to serialize into browser storage.
  */
 function writePatients(patients: Patient[]): void {
@@ -30,15 +51,20 @@ function writePatients(patients: Patient[]): void {
 	}
 }
 
-/** Formats elapsed time as `MM:SS`.
+/**
+ * Formats elapsed time as `MM:SS`.
+ *
  * @param seconds - Elapsed duration in whole seconds.
+ *
  * @returns The duration formatted with two-digit minutes and seconds.
  */
 function timeLabel(seconds: number): string {
 	return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-/** Maps the triage score to the dispatch priority label.
+/**
+ * Maps the triage score to the dispatch priority label.
+ *
  * @param score - Numeric triage score produced from selected symptoms.
  * @returns Critical, medium, or low priority for the dispatch queue.
  */
@@ -49,8 +75,8 @@ function priority(score: number): 'Critical' | 'Medium' | 'Low' {
 /**
  * Renders a nurse assessment workflow or an ambulance dispatch queue.
  *
- * @param props - Workflow mode that determines which role-specific interface is displayed.
  * @param mode - Selects nurse intake or ambulance dispatch.
+ *
  * @returns The selected workflow after client state is mounted, or null during initial hydration.
  */
 export default function TriageWorkflow({ mode }: Props): React.JSX.Element | null {
@@ -87,7 +113,7 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 		return (
 			<div className='mx-auto grid w-full max-w-6xl gap-6 lg:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.5fr)]'>
 				<Surface as='section' className={`${panelClass} flex min-h-[32rem] flex-col`} aria-labelledby='queue-heading'>
-					<p className='mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary-9'>Emergency services</p>
+					<p className={MB_1_TEXT_XS_FONT_SEMIBOLD_UPPERCASE_TRACKING_0_16EM_TEXT_PRIMARY_9_CLASS}>Emergency services</p>
 					<h1 id='queue-heading' className='mb-4 mt-0 text-2xl font-semibold'>
 						Dispatch requests
 					</h1>
@@ -101,7 +127,7 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 										<span className='block font-semibold'>
 											{patient.firstName} {patient.lastName}
 										</span>
-										<span className='text-sm text-primary-9'>Severity score: {patient.score}</span>
+										<span className={TEXT_SM_TEXT_PRIMARY_9_CLASS}>Severity score: {patient.score}</span>
 									</span>
 									<span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${patient.status === 'pending' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'}`}>
 										{patient.status === 'pending' ? 'Pending' : 'Dispatched'}
@@ -152,8 +178,8 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 				<>
 					<Surface as='header' className='mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4 shadow-sm'>
 						<div>
-							<p className='mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary-9'>Nurse intake · simulated case</p>
-							<h1 className='m-0 text-2xl font-semibold'>Patient assessment</h1>
+							<p className={MB_1_TEXT_XS_FONT_SEMIBOLD_UPPERCASE_TRACKING_0_16EM_TEXT_PRIMARY_9_CLASS}>Nurse intake · simulated case</p>
+							<h1 className={M_0_TEXT_2XL_FONT_SEMIBOLD_CLASS}>Patient assessment</h1>
 						</div>
 						<Surface as='span' variant='primary-tonal' className='rounded-lg px-4 py-2 font-mono text-lg tabular-nums' aria-label={`Elapsed time ${timeLabel(seconds)}`}>
 							◷ {timeLabel(seconds)}
@@ -165,7 +191,7 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 								<h2 id='caller-heading' className='m-0 text-xl font-semibold'>
 									Caller & patient details
 								</h2>
-								<span className='text-sm text-primary-9'>Step 1 of 2</span>
+								<span className={TEXT_SM_TEXT_PRIMARY_9_CLASS}>Step 1 of 2</span>
 							</div>
 							<div className='grid gap-4 sm:grid-cols-2'>
 								{(
@@ -214,7 +240,7 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 								</div>
 							</fieldset>
 							<div className='mt-6 flex flex-wrap items-center justify-between gap-4'>
-								<span className='text-sm text-primary-9'>
+								<span className={TEXT_SM_TEXT_PRIMARY_9_CLASS}>
 									Current triage score: <strong className='text-primary-12'>{score} / 100</strong>
 								</span>
 								<Button onClick={() => setStep('result')}>Review assessment →</Button>
@@ -256,8 +282,8 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 				<Surface as='section' className={`${panelClass} mx-auto max-w-3xl`} aria-labelledby='result-heading'>
 					<div className='mb-5 flex flex-wrap items-start justify-between gap-4'>
 						<div>
-							<p className='mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary-9'>Nurse intake · assessment result</p>
-							<h1 id='result-heading' className='m-0 text-2xl font-semibold'>
+							<p className={MB_1_TEXT_XS_FONT_SEMIBOLD_UPPERCASE_TRACKING_0_16EM_TEXT_PRIMARY_9_CLASS}>Nurse intake · assessment result</p>
+							<h1 id='result-heading' className={M_0_TEXT_2XL_FONT_SEMIBOLD_CLASS}>
 								Recommended next step
 							</h1>
 						</div>
@@ -266,13 +292,13 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 					<div className='grid gap-6 sm:grid-cols-[12rem_1fr] sm:items-center'>
 						<ScoreGauge score={score} />
 						<div>
-							<p className='mb-1 text-sm text-primary-9'>Computed severity score</p>
+							<p className={MB_1_TEXT_SM_TEXT_PRIMARY_9_CLASS}>Computed severity score</p>
 							<p className='mb-4 mt-0 text-4xl font-bold'>
 								{score}
 								<span className='text-lg font-medium text-primary-9'> / 100</span>
 							</p>
 							<p className='mb-2 text-sm text-primary-9'>Recommended action</p>
-							<p className='m-0 text-2xl font-semibold'>{action}</p>
+							<p className={M_0_TEXT_2XL_FONT_SEMIBOLD_CLASS}>{action}</p>
 							<p className='mt-2 text-sm text-primary-9'>
 								{action === 'Dispatch Ambulance'
 									? 'Escalate to emergency services immediately.'
@@ -310,7 +336,6 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 /**
  * Shows the assessment score marker along a low-to-high severity scale.
  *
- * @param props - Assessment score displayed by the gauge.
  * @param score - Severity score on the 0–100 scale.
  * @returns An accessible visual gauge for the assessment score.
  */
@@ -322,8 +347,9 @@ function ScoreGauge({ score }: { score: number }): React.JSX.Element {
 	);
 }
 
-/** Renders the shared severity marker and labels.
- * @param props - Score and high-end label shown by the scale.
+/**
+ * Renders the shared severity marker and labels.
+ *
  * @param score - Triage score used to position the marker.
  * @param highestLabel - Label at the high end of the scale.
  * @returns The score marker and its three severity labels.
@@ -346,7 +372,6 @@ function ScoreScale({ score, highestLabel = 'High' }: { score: number; highestLa
 /**
  * Displays the selected request's priority, recommendation, and dispatch action.
  *
- * @param props - Selected queue record and the callback that changes its dispatch status.
  * @param patient - Assessment record currently selected in the ambulance queue.
  * @param onDispatch - Marks the selected patient as dispatched when the action is available.
  * @returns Dispatch details and the status-aware action button for the selected request.
@@ -361,7 +386,7 @@ function DispatchDetails({ patient, onDispatch }: { patient: Patient; onDispatch
 				: 'Recommend a GP visit in the next 1–3 days if symptoms persist.';
 	return (
 		<>
-			<p className='mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary-9'>Selected request</p>
+			<p className={MB_1_TEXT_XS_FONT_SEMIBOLD_UPPERCASE_TRACKING_0_16EM_TEXT_PRIMARY_9_CLASS}>Selected request</p>
 			<h2 className='mb-6 mt-0 text-2xl font-semibold'>
 				{patient.firstName} {patient.lastName}
 			</h2>
@@ -370,36 +395,36 @@ function DispatchDetails({ patient, onDispatch }: { patient: Patient; onDispatch
 					{patient.details.phone && (
 						<div>
 							<dt className='text-primary-9'>Phone</dt>
-							<dd className='m-0 font-medium'>{patient.details.phone}</dd>
+							<dd className={M_0_FONT_MEDIUM_CLASS}>{patient.details.phone}</dd>
 						</div>
 					)}
 					{patient.details.location && (
 						<div>
 							<dt className='text-primary-9'>Location</dt>
-							<dd className='m-0 font-medium'>{patient.details.location}</dd>
+							<dd className={M_0_FONT_MEDIUM_CLASS}>{patient.details.location}</dd>
 						</div>
 					)}
 					{patient.details.age && (
 						<div>
 							<dt className='text-primary-9'>Age</dt>
-							<dd className='m-0 font-medium'>{patient.details.age}</dd>
+							<dd className={M_0_FONT_MEDIUM_CLASS}>{patient.details.age}</dd>
 						</div>
 					)}
 					{patient.details.gender && (
 						<div>
 							<dt className='text-primary-9'>Gender</dt>
-							<dd className='m-0 font-medium'>{patient.details.gender}</dd>
+							<dd className={M_0_FONT_MEDIUM_CLASS}>{patient.details.gender}</dd>
 						</div>
 					)}
 				</dl>
 			)}
 			<div className='grid gap-4 sm:grid-cols-[0.7fr_1.3fr]'>
 				<div>
-					<p className='mb-1 text-sm text-primary-9'>Priority level</p>
-					<p className='m-0 text-2xl font-semibold'>{level}</p>
+					<p className={MB_1_TEXT_SM_TEXT_PRIMARY_9_CLASS}>Priority level</p>
+					<p className={M_0_TEXT_2XL_FONT_SEMIBOLD_CLASS}>{level}</p>
 				</div>
 				<div>
-					<p className='mb-1 text-sm text-primary-9'>Recommended action</p>
+					<p className={MB_1_TEXT_SM_TEXT_PRIMARY_9_CLASS}>Recommended action</p>
 					<p className='m-0 font-semibold'>{advice}</p>
 				</div>
 			</div>

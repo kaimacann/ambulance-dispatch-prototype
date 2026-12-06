@@ -1,27 +1,55 @@
+/**
+ * src/components/ui/controls.tsx
+ *
+ * Defines the shared controls and their visual variants.
+ */
+
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
 import React from 'react';
 
-/** Palette names supported by shared interface controls. */
-export type UiColor = 'primary' | 'secondary' | 'gray' | 'destructive';
-/** Visual treatments available to shared interface controls. */
-export type UiType = 'default' | 'outline' | 'ghost' | 'tonal' | 'saturated' | 'link' | 'underline';
-/** Preset control dimensions from extra small through extra large. */
+/**
+ * Palette names supported by shared interface controls.
+ */
+type UiColor = 'primary' | 'secondary' | 'gray' | 'destructive';
+/**
+ * Visual treatments available to shared interface controls.
+ */
+type UiType = 'default' | 'outline' | 'ghost' | 'tonal' | 'saturated' | 'link' | 'underline';
+/**
+ * Preset control dimensions from extra small through extra large.
+ */
 export type UiSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
-/** Variants available to action buttons. */
+/**
+ * Variants available to action buttons.
+ */
 export type ActionVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'saturated'>}`;
-/** Variants available to form and toggle controls. */
+/**
+ * Variants available to form and toggle controls.
+ */
 export type ControlVariant = UiColor | `${UiColor}-${Extract<UiType, 'outline' | 'ghost' | 'tonal'>}`;
-/** Variants available to semantic surface containers. */
-export type SurfaceVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'link' | 'underline'>}`;
+/**
+ * Variants available to semantic surface containers.
+ */
+type SurfaceVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'link' | 'underline'>}`;
 
-/** Treatments usable by action buttons. */
+/**
+ * Treatments usable by action buttons.
+ */
 type ActionTreatment = Exclude<UiType, 'saturated'>;
-/** Treatments usable by form and toggle controls. */
+/**
+ * Treatments usable by form and toggle controls.
+ */
 type ControlTreatment = Extract<UiType, 'default' | 'outline' | 'ghost' | 'tonal'>;
-/** Treatments usable by surface containers. */
+/**
+ * Treatments usable by surface containers.
+ */
 type SurfaceTreatment = Exclude<UiType, 'link' | 'underline'>;
 
-export const ACTION_VARIANTS = {
+const ACTION_VARIANTS = {
 	primary: {
 		default: 'bg-primary-9 text-white hover:bg-primary-10 focus-visible:ring-primary-9',
 		outline: 'border border-primary-6 bg-transparent text-primary-10 hover:bg-primary-2 focus-visible:ring-primary-9',
@@ -56,7 +84,7 @@ export const ACTION_VARIANTS = {
 	},
 } satisfies Record<UiColor, Record<ActionTreatment, string>>;
 
-export const CONTROL_VARIANTS = {
+const CONTROL_VARIANTS = {
 	primary: {
 		default: 'border-primary-6 bg-white text-primary-12 placeholder:text-primary-11/50 focus-visible:ring-primary-11',
 		outline: 'border-primary-5 bg-transparent text-primary-10 placeholder:text-primary-8 focus-visible:ring-primary-9',
@@ -83,7 +111,7 @@ export const CONTROL_VARIANTS = {
 	},
 } satisfies Record<UiColor, Record<ControlTreatment, string>>;
 
-export const SURFACE_VARIANTS = {
+const SURFACE_VARIANTS = {
 	primary: {
 		default: 'border-primary-5 bg-white text-primary-12',
 		outline: 'border-primary-5 bg-transparent text-primary-12',
@@ -164,14 +192,21 @@ function classes(...values: Array<string | false | undefined>): string {
 	return values.filter(Boolean).join(' ');
 }
 
-/** HTML attributes and variant options accepted by the Surface component. */
+/**
+ * HTML attributes and variant options accepted by the Surface component.
+ */
 type SurfaceProps = React.HTMLAttributes<HTMLElement> & {
 	as?: 'div' | 'section' | 'article' | 'header' | 'span';
 	variant?: SurfaceVariant;
 };
 
-/** Renders a semantic container using the shared surface variants.
- * @param props - Element attributes, selected surface variant, and optional class names.
+/**
+ * Renders a semantic container using the shared surface variants.
+ *
+ * @param props - Element attributes and surface options supplied to the component.
+ * @param Element - Semantic HTML element used as the container.
+ * @param variant - Surface palette and treatment applied to the container.
+ * @param className - Additional classes composed with the surface styles.
  * @returns The semantic container element with its variant styles applied.
  */
 export function Surface({ as: Element = 'div', variant = 'primary', className, ...props }: SurfaceProps): React.JSX.Element {
