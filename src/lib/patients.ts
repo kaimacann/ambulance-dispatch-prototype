@@ -3,6 +3,10 @@
  * Minimal simulated patient assessment stored in the dispatch queue and shown as a referral result.
  */
 
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 /**
  * Caller and patient details collected during either assessment form.
  */
@@ -12,6 +16,8 @@ export type PatientDetails = { firstName: string; lastName: string; phone: strin
  * Simulated patient record retained in the current browser session's dispatch queue.
  */
 export type Patient = { id: string; firstName: string; lastName: string; details?: PatientDetails; score: number; eta: string; status: 'pending' | 'dispatched'; timeSeconds: number };
+
+
 
 /**
  * Builds a queue record while retaining the details entered during assessment.

@@ -1,25 +1,62 @@
 import React from 'react';
 
-/** Palette names supported by shared interface controls. */
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
+/**
+ * Palette names supported by shared interface controls.
+ */
 type UiColor = 'primary' | 'secondary' | 'gray' | 'destructive';
-/** Visual treatments available to shared interface controls. */
+
+/**
+ * Visual treatments available to shared interface controls.
+ */
 type UiType = 'default' | 'outline' | 'ghost' | 'tonal' | 'saturated' | 'link' | 'underline';
-/** Preset control dimensions from extra small through extra large. */
+
+/**
+ * Preset control dimensions from extra small through extra large.
+ */
 export type UiSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
-/** Variants available to action buttons. */
+/**
+ * Variants available to action buttons.
+ */
 export type ActionVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'saturated'>}`;
+
 /** Variants available to form and toggle controls. */
 export type ControlVariant = UiColor | `${UiColor}-${Extract<UiType, 'outline' | 'ghost' | 'tonal'>}`;
+
 /** Variants available to semantic surface containers. */
 type SurfaceVariant = UiColor | `${UiColor}-${Exclude<UiType, 'default' | 'link' | 'underline'>}`;
 
 /** Treatments usable by action buttons. */
 type ActionTreatment = Exclude<UiType, 'saturated'>;
+
 /** Treatments usable by form and toggle controls. */
 type ControlTreatment = Extract<UiType, 'default' | 'outline' | 'ghost' | 'tonal'>;
+
 /** Treatments usable by surface containers. */
 type SurfaceTreatment = Exclude<UiType, 'link' | 'underline'>;
+
+/** HTML attributes and variant options accepted by the Surface component. */
+type SurfaceProps = React.HTMLAttributes<HTMLElement> & {
+	as?: 'div' | 'section' | 'article' | 'header' | 'span';
+	variant?: SurfaceVariant;
+};
+
+/** Input attributes plus shared control variant and size options. */
+type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> & { variant?: ControlVariant; size?: UiSize };
+
+/** Select attributes plus shared control variant and size options. */
+type SelectProps = Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size'> & { variant?: ControlVariant; size?: UiSize };
+
+/** Textarea attributes plus shared control variant and size options. */
+type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & { variant?: ControlVariant; size?: UiSize };
+
+
+
+
 
 const ACTION_VARIANTS = {
 	primary: {
@@ -164,11 +201,10 @@ function classes(...values: Array<string | false | undefined>): string {
 	return values.filter(Boolean).join(' ');
 }
 
-/** HTML attributes and variant options accepted by the Surface component. */
-type SurfaceProps = React.HTMLAttributes<HTMLElement> & {
-	as?: 'div' | 'section' | 'article' | 'header' | 'span';
-	variant?: SurfaceVariant;
-};
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
 
 /** Renders a semantic container using the shared surface variants.
  * @param props - Element attributes, selected surface variant, and optional class names.
@@ -239,12 +275,6 @@ export const ToggleButton = React.forwardRef<
 });
 ToggleButton.displayName = 'ToggleButton';
 
-/** Input attributes plus shared control variant and size options. */
-type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> & { variant?: ControlVariant; size?: UiSize };
-/** Select attributes plus shared control variant and size options. */
-type SelectProps = Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size'> & { variant?: ControlVariant; size?: UiSize };
-/** Textarea attributes plus shared control variant and size options. */
-type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & { variant?: ControlVariant; size?: UiSize };
 
 /** Renders a styled text input for either demo form. */
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, variant = 'primary', size = 'md', ...props }, ref) => {

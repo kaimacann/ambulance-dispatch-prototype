@@ -2,17 +2,26 @@ import { useEffect, useState } from 'react';
 import { clearLegacyPatientQueue, createPatientRecord, EMPTY_PATIENT_DETAILS, INITIAL_PATIENTS, parsePatientQueue, PATIENTS_STORAGE_KEY, type Patient, type PatientDetails } from '../lib/patients';
 import { SYMPTOMS, symptomScore } from '../lib/symptoms';
 import { Button, Input, Select, Surface, Textarea, ToggleButton } from './ui/controls';
+
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
+/**
+ * Selects the nurse intake view or ambulance dispatch queue.
+ */
+type Props = { mode: 'nurse' | 'ambulance' };
+
 const MB_1_TEXT_XS_FONT_SEMIBOLD_UPPERCASE_TRACKING_0_16EM_TEXT_PRIMARY_9_CLASS = 'mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary-9';
 const TEXT_SM_TEXT_PRIMARY_9_CLASS = 'text-sm text-primary-9';
 const M_0_TEXT_2XL_FONT_SEMIBOLD_CLASS = 'm-0 text-2xl font-semibold';
 const MB_1_TEXT_SM_TEXT_PRIMARY_9_CLASS = 'mb-1 text-sm text-primary-9';
 const M_0_FONT_MEDIUM_CLASS = 'm-0 font-medium';
 
-/** Selects the nurse intake view or ambulance dispatch queue. */
-type Props = { mode: 'nurse' | 'ambulance' };
 const panelClass = 'rounded-xl p-5 shadow-sm';
 
-/** Loads saved assessments, falling back to the fixture queue when storage is unavailable or empty.
+/**
+ * Loads saved assessments, falling back to the fixture queue when storage is unavailable or empty.
  * @returns Stored patients, or the initial fixture patients when none are saved.
  */
 function readPatients(): Patient[] {
@@ -24,7 +33,8 @@ function readPatients(): Patient[] {
 	}
 }
 
-/** Saves the simulated dispatch queue when browser storage is available.
+/**
+ * Saves the simulated dispatch queue when browser storage is available.
  * @param patients - Current patient queue to serialize into browser storage.
  */
 function writePatients(patients: Patient[]): void {
@@ -35,7 +45,8 @@ function writePatients(patients: Patient[]): void {
 	}
 }
 
-/** Formats elapsed time as `MM:SS`.
+/**
+ * Formats elapsed time as `MM:SS`.
  * @param seconds - Elapsed duration in whole seconds.
  * @returns The duration formatted with two-digit minutes and seconds.
  */
@@ -50,6 +61,10 @@ function timeLabel(seconds: number): string {
 function priority(score: number): 'Critical' | 'Medium' | 'Low' {
 	return score >= 75 ? 'Critical' : score >= 40 ? 'Medium' : 'Low';
 }
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
 
 /**
  * Renders a nurse assessment workflow or an ambulance dispatch queue.

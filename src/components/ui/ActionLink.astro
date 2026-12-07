@@ -1,11 +1,19 @@
 ---
 import { ACTION_SIZES, actionClass, type ActionVariant, type UiSize } from './controls';
 
+/*//////////////////////////////////////////////////
+TYPES
+//////////////////////////////////////////////////*/
+
 interface Props {
 	href: string;
 	variant?: ActionVariant;
 	size?: UiSize;
 }
+
+/*//////////////////////////////////////////////////
+CONFIG
+//////////////////////////////////////////////////*/
 
 const { href, variant = 'primary-ghost', size = 'sm' } = Astro.props;
 ---

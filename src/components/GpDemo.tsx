@@ -5,7 +5,12 @@ import { Button, Input, Select, Surface, ToggleButton } from './ui/controls';
 const GRID_GAP_1_CLASS = 'grid gap-1';
 const TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS = 'text-sm font-medium leading-none text-primary-11';
 
-/** Renders the interactive GP triage form and its local referral timer demo.
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
+
+/**
+ * Renders the interactive GP triage form and its local referral timer demo.
  * @returns The triage interface after client hydration, or `null` during server rendering.
  */
 export default function GpDemo(): React.JSX.Element | null {
