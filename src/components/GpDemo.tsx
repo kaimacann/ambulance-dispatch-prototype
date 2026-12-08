@@ -1,16 +1,38 @@
+/**
+ * src/components/GpDemo.tsx
+ * Interactive GP triage form and its local referral timer demo.
+ */
+
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
+// API
 import { useEffect, useState } from 'react';
-import { clearLegacyPatientQueue, createPatientRecord, EMPTY_PATIENT_DETAILS, persistPatient, type PatientDetails } from '../lib/patients';
-import { SYMPTOMS, symptomScore } from '../lib/symptoms';
+import { clearLegacyPatientQueue, createPatientRecord, persistPatient } from '../lib/patients';
+import { symptomScore } from '../lib/symptoms';
+
+// COMPONENTS
+import { Label } from '@terra-symposium/styling/ui';
 import { Button, Input, Select, Surface, ToggleButton } from './ui/controls';
-const GRID_GAP_1_CLASS = 'grid gap-1';
-const TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS = 'text-sm font-medium leading-none text-primary-11';
+
+// DATA
+import { EMPTY_PATIENT_DETAILS } from '../lib/patients';
+import { SYMPTOMS } from '../lib/symptoms';
+
+// TYPES
+import type { PatientDetails } from '../lib/patients';
 
 /*//////////////////////////////////////////////////
 COMPONENTS
 //////////////////////////////////////////////////*/
 
+const GRID_GAP_1_CLASS = 'grid gap-1';
+const TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS = 'text-sm font-medium leading-none text-primary-11';
+
 /**
  * Renders the interactive GP triage form and its local referral timer demo.
+ *
  * @returns The triage interface after client hydration, or `null` during server rendering.
  */
 export default function GpDemo(): React.JSX.Element | null {
@@ -25,32 +47,22 @@ export default function GpDemo(): React.JSX.Element | null {
 	}, []);
 
 	useEffect(() => {
+		// hygiene-ignore single-use -- Keep the interval handle for cleanup when this effect unmounts.
 		const timer = setInterval(() => {
-			setSeconds(current => current + 1);
+			setSeconds(curr => curr + 1);
 		}, 1000);
 		return () => clearInterval(timer);
 	}, []);
 
-	const handleFormChange = (key: keyof PatientDetails, value: string) => {
-		setFormData(prev => ({ ...prev, [key]: value }));
+	const handleFormChange = (key: keyof PatientDetails, val: string) => {
+		setFormData(prev => ({ ...prev, [key]: val }));
 	};
 
 	const toggleSymptom = (id: string) => {
 		setSelSymptoms(prev => (prev.includes(id) ? prev.filter(symptom => symptom !== id) : [...prev, id]));
 	};
 
-	const calcdScore = symptomScore(selSymptoms);
-
-	const savePatient = () => {
-		persistPatient(() => window.sessionStorage, createPatientRecord(crypto.randomUUID(), formData, calcdScore, seconds));
-	};
-
 	if (!isMounted) return null;
-
-	const handleGpReferral = () => {
-		savePatient();
-		alert('Patient information transferred to Emergency Dispatch.');
-	};
 
 	return (
 		<div className='mx-auto flex w-full max-w-3xl flex-col'>
@@ -76,16 +88,16 @@ export default function GpDemo(): React.JSX.Element | null {
 							] as const
 						).map(([desc, fieldKey, fieldType, fieldPlaceholder]) => (
 							<div key={fieldKey} className={GRID_GAP_1_CLASS}>
-								<label className={TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS} htmlFor={`field-${fieldKey}`}>
+								<Label className={TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS} htmlFor={`field-${fieldKey}`}>
 									{desc}
-								</label>
+								</Label>
 								<Input id={`field-${fieldKey}`} type={fieldType} placeholder={fieldPlaceholder} value={formData[fieldKey]} onChange={event => handleFormChange(fieldKey, event.currentTarget.value)} />
 							</div>
 						))}
 						<div className={GRID_GAP_1_CLASS}>
-							<label className={TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS} htmlFor='field-gender'>
+							<Label className={TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS} htmlFor='field-gender'>
 								Gender
-							</label>
+							</Label>
 							<Select id='field-gender' value={formData.gender} onChange={event => handleFormChange('gender', event.currentTarget.value)}>
 								<option value=''>Select...</option>
 								<option value='Male'>Male</option>
@@ -95,9 +107,9 @@ export default function GpDemo(): React.JSX.Element | null {
 							</Select>
 						</div>
 						<div className={GRID_GAP_1_CLASS}>
-							<label className={TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS} htmlFor='field-age'>
+							<Label className={TEXT_SM_FONT_MEDIUM_LEADING_NONE_TEXT_PRIMARY_11_CLASS} htmlFor='field-age'>
 								Age
-							</label>
+							</Label>
 							<Input id='field-age' type='number' placeholder='52' value={formData.age} onChange={event => handleFormChange('age', event.currentTarget.value)} />
 						</div>
 					</div>
@@ -105,19 +117,31 @@ export default function GpDemo(): React.JSX.Element | null {
 					<div className='space-y-3 pt-2'>
 						<p className='text-sm font-medium text-current/80'>Reported Symptoms (Select 1 or more)</p>
 						<div className='grid grid-cols-2 gap-2 sm:grid-cols-3'>
-							{SYMPTOMS.map(symptom => {
-								const selected = selSymptoms.includes(symptom.id);
-								return (
-									<ToggleButton key={symptom.id} aria-pressed={selected} onClick={() => toggleSymptom(symptom.id)} variant='primary-tonal' size='sm' className='w-full flex-col items-start space-y-1'>
-										<span className='font-medium'>{symptom.gpLabel}</span>
-									</ToggleButton>
-								);
-							})}
+							{SYMPTOMS.map(symptom => (
+								<ToggleButton
+									key={symptom.id}
+									aria-pressed={selSymptoms.includes(symptom.id)}
+									onClick={() => toggleSymptom(symptom.id)}
+									variant='primary-tonal'
+									size='sm'
+									className='w-full flex-col items-start space-y-1'
+								>
+									<span className='font-medium'>{symptom.gpLabel}</span>
+								</ToggleButton>
+							))}
 						</div>
 					</div>
 
 					<div className='pt-2'>
-						<Button onClick={handleGpReferral} variant='destructive' size='lg' className='w-full'>
+						<Button
+							onClick={() => {
+								persistPatient(() => window.sessionStorage, createPatientRecord(crypto.randomUUID(), formData, symptomScore(selSymptoms), seconds));
+								alert('Patient information transferred to Emergency Dispatch.');
+							}}
+							variant='destructive'
+							size='lg'
+							className='w-full'
+						>
 							Refer to Ambulance Dispatch
 						</Button>
 					</div>

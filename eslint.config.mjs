@@ -1,3 +1,13 @@
+/**
+ * eslint.config.mjs
+ * Root ESLint configuration for project and test source files.
+ */
+
+/*//////////////////////////////////////////////////
+IMPORTS
+//////////////////////////////////////////////////*/
+
+// API
 import js from '@eslint/js';
 import tsParser from '@typescript-eslint/parser';
 import tsPlugin from '@typescript-eslint/eslint-plugin';

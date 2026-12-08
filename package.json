@@ -26,11 +26,17 @@
 		"prettier": "^3.9.9",
 		"prettier-plugin-astro": "^1.1.2",
 		"typescript": "^5.9.3",
-		"@terra-symposium/skills": "latest"
+		"@terra-symposium/skills": "latest",
+		"@eslint/js": "^10.0.1",
+		"@typescript-eslint/eslint-plugin": "^8.71.0",
+		"@typescript-eslint/parser": "^8.71.0",
+		"eslint-plugin-astro": "^3.2.1",
+		"globals": "^17.13.0"
 	},
 	"dependencies": {
 		"@astrojs/react": "^6.0.4",
-		"react": "19.2.7"
+		"react": "19.2.7",
+		"@terra-symposium/styling": "0.3.0"
 	},
 	"peerDependencies": {
 		"@types/react-dom": "^19.3.0",

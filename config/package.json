@@ -27,5 +27,8 @@
 		"knip": "^6.39.0",
 		"postcss": "^8.5.26",
 		"tailwindcss": "^3.4.19"
+	},
+	"dependencies": {
+		"@terra-symposium/boundaries": "^0.3.1"
 	}
 }

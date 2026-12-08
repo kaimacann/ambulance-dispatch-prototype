@@ -1,5 +1,6 @@
 /**
  * src/lib/symptoms.ts
+ * Symptom labels and weights used by the triage scoring flows.
  */
 
 /**

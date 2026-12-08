@@ -1,16 +1,31 @@
-import { useEffect, useState } from 'react';
-import { clearLegacyPatientQueue, createPatientRecord, EMPTY_PATIENT_DETAILS, INITIAL_PATIENTS, parsePatientQueue, PATIENTS_STORAGE_KEY, type Patient, type PatientDetails } from '../lib/patients';
-import { SYMPTOMS, symptomScore } from '../lib/symptoms';
-import { Button, Input, Select, Surface, Textarea, ToggleButton } from './ui/controls';
+/**
+ * src/components/TriageWorkflow.tsx
+ * Nurse assessment and ambulance dispatch workflows.
+ */
 
 /*//////////////////////////////////////////////////
-TYPES
+IMPORTS
 //////////////////////////////////////////////////*/
 
-/**
- * Selects the nurse intake view or ambulance dispatch queue.
- */
-type Props = { mode: 'nurse' | 'ambulance' };
+// API
+import { useEffect, useState } from 'react';
+import { clearLegacyPatientQueue, createPatientRecord, parsePatientQueue } from '../lib/patients';
+import { symptomScore } from '../lib/symptoms';
+
+// COMPONENTS
+import { Fieldset, Label, Legend } from '@terra-symposium/styling/ui';
+import { Button, Input, Select, Surface, Textarea, ToggleButton } from './ui/controls';
+
+// DATA
+import { EMPTY_PATIENT_DETAILS, INITIAL_PATIENTS, PATIENTS_STORAGE_KEY } from '../lib/patients';
+import { SYMPTOMS } from '../lib/symptoms';
+
+// TYPES
+import type { Patient, PatientDetails } from '../lib/patients';
+
+/*//////////////////////////////////////////////////
+COMPONENTS
+//////////////////////////////////////////////////*/
 
 const MB_1_TEXT_XS_FONT_SEMIBOLD_UPPERCASE_TRACKING_0_16EM_TEXT_PRIMARY_9_CLASS = 'mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary-9';
 const TEXT_SM_TEXT_PRIMARY_9_CLASS = 'text-sm text-primary-9';
@@ -21,20 +36,8 @@ const M_0_FONT_MEDIUM_CLASS = 'm-0 font-medium';
 const panelClass = 'rounded-xl p-5 shadow-sm';
 
 /**
- * Loads saved assessments, falling back to the fixture queue when storage is unavailable or empty.
- * @returns Stored patients, or the initial fixture patients when none are saved.
- */
-function readPatients(): Patient[] {
-	try {
-		clearLegacyPatientQueue(() => window.localStorage);
-		return parsePatientQueue(window.sessionStorage.getItem(PATIENTS_STORAGE_KEY)) ?? INITIAL_PATIENTS;
-	} catch {
-		return INITIAL_PATIENTS;
-	}
-}
-
-/**
  * Saves the simulated dispatch queue when browser storage is available.
+ *
  * @param patients - Current patient queue to serialize into browser storage.
  */
 function writePatients(patients: Patient[]): void {
@@ -47,33 +50,23 @@ function writePatients(patients: Patient[]): void {
 
 /**
  * Formats elapsed time as `MM:SS`.
+ *
  * @param seconds - Elapsed duration in whole seconds.
+ *
  * @returns The duration formatted with two-digit minutes and seconds.
  */
 function timeLabel(seconds: number): string {
 	return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-/** Maps the triage score to the dispatch priority label.
- * @param score - Numeric triage score produced from selected symptoms.
- * @returns Critical, medium, or low priority for the dispatch queue.
- */
-function priority(score: number): 'Critical' | 'Medium' | 'Low' {
-	return score >= 75 ? 'Critical' : score >= 40 ? 'Medium' : 'Low';
-}
-
-/*//////////////////////////////////////////////////
-COMPONENTS
-//////////////////////////////////////////////////*/
-
 /**
  * Renders a nurse assessment workflow or an ambulance dispatch queue.
  *
- * @param props - Workflow mode that determines which role-specific interface is displayed.
  * @param mode - Selects nurse intake or ambulance dispatch.
+ *
  * @returns The selected workflow after client state is mounted, or null during initial hydration.
  */
-export default function TriageWorkflow({ mode }: Props): React.JSX.Element | null {
+export default function TriageWorkflow({ mode }: { mode: 'nurse' | 'ambulance' }): React.JSX.Element | null {
 	const [mounted, setMounted] = useState(false);
 	const [intake, setIntake] = useState<PatientDetails>(EMPTY_PATIENT_DETAILS);
 	const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
@@ -85,12 +78,17 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 
 	useEffect(() => {
 		setMounted(true);
-		setPatients(readPatients());
+		try {
+			clearLegacyPatientQueue(() => window.localStorage);
+			setPatients(parsePatientQueue(window.sessionStorage.getItem(PATIENTS_STORAGE_KEY)) ?? INITIAL_PATIENTS);
+		} catch {
+			setPatients(INITIAL_PATIENTS);
+		}
 	}, []);
 
 	useEffect(() => {
 		if (mode === 'ambulance') return;
-		const timer = window.setInterval(() => setSeconds(value => value + 1), 1000);
+		const timer = window.setInterval(() => setSeconds(val => val + 1), 1000);
 		return () => window.clearInterval(timer);
 	}, [mode]);
 
@@ -99,6 +97,7 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 	if (!mounted) return null;
 
 	if (mode === 'ambulance') {
+		// hygiene-ignore single-use -- Keep queue updates and persistence together in the dispatch action.
 		const dispatch = (patient: Patient) => {
 			const updated = patients.map(item => (item.id === patient.id ? { ...item, status: 'dispatched' as const } : item));
 			setPatients(updated);
@@ -150,21 +149,13 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 	const progress = [
 		{ label: 'Incident', value: intake.phone ? 100 : 0 },
 		{ label: 'Location', value: intake.location ? 100 : 0 },
-		{ label: 'Personal', value: [intake.firstName, intake.lastName, intake.gender, intake.age].filter(Boolean).length * 25 },
+		{
+			label: 'Personal',
+			value: [intake.firstName, intake.lastName, intake.gender, intake.age].filter(Boolean).length * 25,
+		},
 		{ label: 'Medical', value: selectedSymptoms.length ? 100 : 0 },
 	];
 	const action = score >= 75 ? 'Dispatch Ambulance' : score >= 40 ? 'See GP' : 'All Fine';
-	const finish = () => {
-		const patient = createPatientRecord(crypto.randomUUID(), intake, score, seconds);
-		const updated = [...patients, patient];
-		setPatients(updated);
-		writePatients(updated);
-		setStep('intake');
-		setIntake(EMPTY_PATIENT_DETAILS);
-		setSelectedSymptoms([]);
-		setSeconds(0);
-		window.alert('Patient added to the ambulance dispatch queue.');
-	};
 
 	return (
 		<div className='mx-auto w-full max-w-6xl'>
@@ -197,42 +188,56 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 										{ key: 'age', label: 'Age', type: 'number' },
 									] as const
 								).map(field => (
-									<label key={field.key} className='text-sm font-medium'>
+									<Label key={field.key} className='text-sm font-medium'>
 										{field.label}
-										<Input className='mt-1' type={field.type} value={intake[field.key]} onChange={event => setIntake(current => ({ ...current, [field.key]: event.currentTarget.value }))} />
-									</label>
+										<Input
+											className='mt-1'
+											type={field.type}
+											value={intake[field.key]}
+											onChange={event =>
+												setIntake(curr => ({
+													...curr,
+													[field.key]: event.currentTarget.value,
+												}))
+											}
+										/>
+									</Label>
 								))}
-								<label className='text-sm font-medium'>
+								<Label className='text-sm font-medium'>
 									Gender
-									<Select className='mt-1' value={intake.gender} onChange={event => setIntake(current => ({ ...current, gender: event.currentTarget.value }))}>
+									<Select
+										className='mt-1'
+										value={intake.gender}
+										onChange={event =>
+											setIntake(curr => ({
+												...curr,
+												gender: event.currentTarget.value,
+											}))
+										}
+									>
 										<option value=''>Select…</option>
 										<option>Female</option>
 										<option>Male</option>
 										<option>Other</option>
 										<option>Prefer not to specify</option>
 									</Select>
-								</label>
+								</Label>
 							</div>
-							<fieldset className='mt-6 border-0 p-0'>
-								<legend className='mb-3 text-sm font-semibold'>
+							<Fieldset className='mt-6 border-0 p-0'>
+								<Legend className='mb-3 text-sm font-semibold'>
 									Reported symptoms <span className='font-normal text-primary-9'>(select all that apply)</span>
-								</legend>
+								</Legend>
 								<div className='grid grid-cols-2 gap-2 sm:grid-cols-3'>
 									{SYMPTOMS.map(item => {
 										const checked = selectedSymptoms.includes(item.id);
 										return (
-											<ToggleButton
-												key={item.id}
-												aria-pressed={checked}
-												onClick={() => setSelectedSymptoms(current => (checked ? current.filter(id => id !== item.id) : [...current, item.id]))}
-												size='sm'
-											>
+											<ToggleButton key={item.id} aria-pressed={checked} onClick={() => setSelectedSymptoms(curr => (checked ? curr.filter(id => id !== item.id) : [...curr, item.id]))} size='sm'>
 												{item.nurseLabel}
 											</ToggleButton>
 										);
 									})}
 								</div>
-							</fieldset>
+							</Fieldset>
 							<div className='mt-6 flex flex-wrap items-center justify-between gap-4'>
 								<span className={TEXT_SM_TEXT_PRIMARY_9_CLASS}>
 									Current triage score: <strong className='text-primary-12'>{score} / 100</strong>
@@ -284,7 +289,9 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 						<span className='rounded-lg bg-primary-2 px-4 py-2 font-mono tabular-nums'>◷ {timeLabel(seconds)}</span>
 					</div>
 					<div className='grid gap-6 sm:grid-cols-[12rem_1fr] sm:items-center'>
-						<ScoreGauge score={score} />
+						<div className='mx-auto w-full max-w-48' role='img' aria-label={`Severity score ${score} out of 100`}>
+							<ScoreScale score={score} />
+						</div>
 						<div>
 							<p className={MB_1_TEXT_SM_TEXT_PRIMARY_9_CLASS}>Computed severity score</p>
 							<p className='mb-4 mt-0 text-4xl font-bold'>
@@ -317,7 +324,19 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 						<Button variant='primary-outline' size='sm' onClick={() => setStep('intake')}>
 							← Back to assessment
 						</Button>
-						<Button size='sm' onClick={finish}>
+						<Button
+							size='sm'
+							onClick={() => {
+								const updated = [...patients, createPatientRecord(crypto.randomUUID(), intake, score, seconds)];
+								setPatients(updated);
+								writePatients(updated);
+								setStep('intake');
+								setIntake(EMPTY_PATIENT_DETAILS);
+								setSelectedSymptoms([]);
+								setSeconds(0);
+								window.alert('Patient added to the ambulance dispatch queue.');
+							}}
+						>
 							Add to dispatch queue
 						</Button>
 					</div>
@@ -328,24 +347,10 @@ export default function TriageWorkflow({ mode }: Props): React.JSX.Element | nul
 }
 
 /**
- * Shows the assessment score marker along a low-to-high severity scale.
- *
- * @param props - Assessment score displayed by the gauge.
- * @param score - Severity score on the 0–100 scale.
- * @returns An accessible visual gauge for the assessment score.
- */
-function ScoreGauge({ score }: { score: number }): React.JSX.Element {
-	return (
-		<div className='mx-auto w-full max-w-48' role='img' aria-label={`Severity score ${score} out of 100`}>
-			<ScoreScale score={score} />
-		</div>
-	);
-}
-
-/** Renders the shared severity marker and labels.
- * @param props - Score and high-end label shown by the scale.
+ * Renders the shared severity marker and labels.
  * @param score - Triage score used to position the marker.
  * @param highestLabel - Label at the high end of the scale.
+ *
  * @returns The score marker and its three severity labels.
  */
 function ScoreScale({ score, highestLabel = 'High' }: { score: number; highestLabel?: string }): React.JSX.Element {
@@ -366,19 +371,14 @@ function ScoreScale({ score, highestLabel = 'High' }: { score: number; highestLa
 /**
  * Displays the selected request's priority, recommendation, and dispatch action.
  *
- * @param props - Selected queue record and the callback that changes its dispatch status.
  * @param patient - Assessment record currently selected in the ambulance queue.
  * @param onDispatch - Marks the selected patient as dispatched when the action is available.
+ *
  * @returns Dispatch details and the status-aware action button for the selected request.
  */
+// hygiene-ignore single-use -- This component isolates queue details and their status-aware dispatch action.
 function DispatchDetails({ patient, onDispatch }: { patient: Patient; onDispatch: (patient: Patient) => void }): React.JSX.Element {
-	const level = priority(patient.score);
-	const advice =
-		level === 'Critical'
-			? 'Dispatch emergency medical services immediately.'
-			: level === 'Medium'
-				? 'Advise patient to see a GP within 24 hours.'
-				: 'Recommend a GP visit in the next 1–3 days if symptoms persist.';
+	const level = patient.score >= 75 ? 'Critical' : patient.score >= 40 ? 'Medium' : 'Low';
 	return (
 		<>
 			<p className={MB_1_TEXT_XS_FONT_SEMIBOLD_UPPERCASE_TRACKING_0_16EM_TEXT_PRIMARY_9_CLASS}>Selected request</p>
@@ -420,7 +420,13 @@ function DispatchDetails({ patient, onDispatch }: { patient: Patient; onDispatch
 				</div>
 				<div>
 					<p className={MB_1_TEXT_SM_TEXT_PRIMARY_9_CLASS}>Recommended action</p>
-					<p className='m-0 font-semibold'>{advice}</p>
+					<p className='m-0 font-semibold'>
+						{level === 'Critical'
+							? 'Dispatch emergency medical services immediately.'
+							: level === 'Medium'
+								? 'Advise patient to see a GP within 24 hours.'
+								: 'Recommend a GP visit in the next 1–3 days if symptoms persist.'}
+					</p>
 				</div>
 			</div>
 			<Surface variant='primary-tonal' className='my-8 rounded-xl p-5'>

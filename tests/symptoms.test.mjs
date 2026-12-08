@@ -1,5 +1,6 @@
 /**
  * tests/symptoms.test.mjs
+ * Tests symptom scoring for representative combinations.
  */
 
 /*//////////////////////////////////////////////////

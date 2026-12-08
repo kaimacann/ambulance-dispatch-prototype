@@ -1,5 +1,6 @@
 /**
  * config/postcss.config.mjs
+ * PostCSS plugins and Tailwind configuration for Astro builds.
  */
 
 /*//////////////////////////////////////////////////

@@ -1,5 +1,6 @@
 /**
  * config/eslint.config.mjs
+ * ESLint rules for the standalone Astro package.
  */
 
 /*//////////////////////////////////////////////////

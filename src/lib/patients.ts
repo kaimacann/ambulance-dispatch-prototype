@@ -17,8 +17,6 @@ export type PatientDetails = { firstName: string; lastName: string; phone: strin
  */
 export type Patient = { id: string; firstName: string; lastName: string; details?: PatientDetails; score: number; eta: string; status: 'pending' | 'dispatched'; timeSeconds: number };
 
-
-
 /**
  * Builds a queue record while retaining the details entered during assessment.
  *

@@ -1,5 +1,6 @@
 /**
  * config/tailwind.config.mjs
+ * Tailwind content paths, theme tokens, and plugins for the demo.
  */
 
 /*//////////////////////////////////////////////////

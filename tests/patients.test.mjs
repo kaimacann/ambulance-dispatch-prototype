@@ -11,7 +11,10 @@ IMPORTS
 // API
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { clearLegacyPatientQueue, createPatientRecord, EMPTY_PATIENT_DETAILS, INITIAL_PATIENTS, parsePatientQueue, persistPatient } from '../src/lib/patients.ts';
+import { clearLegacyPatientQueue, createPatientRecord, parsePatientQueue, persistPatient } from '../src/lib/patients.ts';
+
+// DATA
+import { EMPTY_PATIENT_DETAILS, INITIAL_PATIENTS } from '../src/lib/patients.ts';
 
 /*//////////////////////////////////////////////////
 TESTS
@@ -101,8 +104,8 @@ test('patient transfers report whether persistence succeeded', () => {
 				 * @param _key - Storage key accepted by the API and ignored by this fixture.
 				 * @param value - Serialized queue provided to the storage adapter.
 				 */
-				setItem(_key, value) {
-					saved = value;
+				setItem(_key, val) {
+					saved = val;
 				},
 			},
 			patient,

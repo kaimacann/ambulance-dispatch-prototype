@@ -1,5 +1,6 @@
 /**
  * config/astro.config.mjs
+ * Astro build and integration configuration for the triage demo.
  */
 
 /*//////////////////////////////////////////////////
@@ -10,7 +11,7 @@ IMPORTS
 import react from '@astrojs/react';
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'node:url';
-import { terraErrorBoundaryIntegration as __terraErrorBoundaryIntegration } from '@terra-symposium/hygiene/astro-integration';
+import { terraErrBoundaryIntegration as __terraErrorBoundaryIntegration } from '@terra-symposium/boundaries/astro-integration';
 export default defineConfig({
 	outDir: fileURLToPath(new URL('../dist/site/', import.meta.url)),
 	cacheDir: fileURLToPath(new URL('../dist/cache/astro/', import.meta.url)),
