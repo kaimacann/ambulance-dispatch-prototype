@@ -53,8 +53,8 @@ importers:
         specifier: ^6.0.4
         version: 6.0.6(@types/node@26.6.11)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(esbuild@0.28.2)(jiti@2.7.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(yaml@2.9.1)
       '@terra-symposium/styling':
-        specifier: 0.3.0
-        version: 0.3.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: latest
+        version: 0.4.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.0)
@@ -2141,8 +2141,8 @@ packages:
     engines: {node: '>=24.12.0'}
     hasBin: true
 
-  '@terra-symposium/styling@0.3.0':
-    resolution: {integrity: sha512-pq2+AQyiby5D9VLUaw8gk8DR90ZR3senADXP0I1+DB5SGKw+J5EJXf62fEcH3PWK2fNF6j1Pglk8he/VqR/xUw==}
+  '@terra-symposium/styling@0.4.0':
+    resolution: {integrity: sha512-OVi0mLDpHsmo6YM9dkXaYsoXrHGu3WBujwSlWnD0FSaJGLDYKtUzdVhCR5kI+NDduMJlhg4EHPvwAB/UJyi8wQ==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -6560,7 +6560,7 @@ snapshots:
     dependencies:
       yaml: 2.9.1
 
-  '@terra-symposium/styling@0.3.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@terra-symposium/styling@0.4.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
       '@carbon/icons-react': 11.92.0(react@19.2.7)
       '@headlessui/tailwindcss': 0.2.2(tailwindcss@4.3.5)
