@@ -14,7 +14,8 @@
 		"hygiene:all": "node \"$(git rev-parse --show-toplevel)/scripts/hygiene-runner.mjs\" quality --all",
 		"verify": "pnpm run hygiene:all && pnpm run test && pnpm run build",
 		"skills:prepare": "terra-skills prepare",
-		"skills:check": "terra-skills check"
+		"skills:check": "terra-skills check",
+		"terra:update-latest": "pnpm update --latest --recursive '@terra-symposium/*'"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
