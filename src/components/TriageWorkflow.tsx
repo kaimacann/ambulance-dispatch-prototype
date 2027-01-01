@@ -194,10 +194,10 @@ export default function TriageWorkflow({ mode }: { mode: 'nurse' | 'ambulance' }
 											className='mt-1'
 											type={field.type}
 											value={intake[field.key]}
-											onChange={event =>
+											onChange={({ currentTarget: { value: val } }) =>
 												setIntake(curr => ({
 													...curr,
-													[field.key]: event.currentTarget.value,
+													[field.key]: val,
 												}))
 											}
 										/>
@@ -208,10 +208,10 @@ export default function TriageWorkflow({ mode }: { mode: 'nurse' | 'ambulance' }
 									<Select
 										className='mt-1'
 										value={intake.gender}
-										onChange={event =>
+										onChange={({ currentTarget: { value: val } }) =>
 											setIntake(curr => ({
 												...curr,
-												gender: event.currentTarget.value,
+												gender: val,
 											}))
 										}
 									>
